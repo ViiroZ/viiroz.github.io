@@ -70,3 +70,20 @@ img[data-asset-state="loading"]{visibility:hidden!important}
 @keyframes proll{0%{transform:translateX(calc(var(--p-travel)*-1)) rotate(-180deg);opacity:0}20%,80%{opacity:1}100%{transform:translateX(var(--p-travel)) rotate(180deg);opacity:0}}
 @keyframes pzoom{from{transform:scale(.62);opacity:.65}to{transform:scale(1.35);opacity:1}}
 @keyframes phue{from{filter:hue-rotate(0deg) saturate(1.2)}to{filter:hue-rotate(360deg) saturate(1.2)}}
+
+/* Compact first line: badges, nickname and message share a line.
+   Wrapped text uses the full card width instead of a narrow text column. */
+.chat-card[data-message-layout="inline"] .identity {
+  display:inline-flex;
+  vertical-align:baseline;
+  gap:4px;
+  max-width:calc(100% - .32em);
+  margin:0 .32em 0 0;
+  line-height:1.28;
+}
+.chat-card[data-message-layout="inline"] .chat-name {
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat-card[data-message-layout="inline"] .chat-text {
+  display:inline;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
