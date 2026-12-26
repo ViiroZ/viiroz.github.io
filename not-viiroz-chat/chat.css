@@ -20,3 +20,53 @@
 .overlay-info{white-space:pre-wrap;max-width:calc(100vw - 16px);line-height:1.45;font:12px/1.45 Arial,sans-serif}
 .emote-fallback{display:inline;white-space:pre-wrap}
 .card-bg,.card-shade,.pattern{isolation:isolate}
+
+/* Never flash a broken-image icon or its alt text during initial CDN fetch. */
+img[data-asset-state="loading"]{visibility:hidden!important}
+.chat-text img.emote[data-asset-state="loading"]{width:var(--emote);height:var(--emote)}
+
+/* Independent pattern motion and visual treatments. The outer slot owns
+   the position/tilt and filter; the inner emote owns the movement. */
+.pattern{--p-travel:8px;--p-glow:#ffffffaa}
+.pattern-slot{transform-origin:center;filter:none}
+.pattern-emote{animation-delay:var(--p-delay,0s);transform-origin:center;animation-duration:var(--p-speed);animation-iteration-count:infinite}
+.pattern[data-motion=float] .pattern-emote{animation-name:pfloat2}
+.pattern[data-motion=drift] .pattern-emote{animation-name:pdrift2}
+.pattern[data-motion=pulse] .pattern-emote{animation-name:ppulse}
+.pattern[data-motion=bounce] .pattern-emote{animation-name:pbounce;animation-timing-function:ease-in-out}
+.pattern[data-motion=wave] .pattern-emote{animation-name:pwave;animation-timing-function:ease-in-out}
+.pattern[data-motion=spin] .pattern-emote{animation-name:pspin;animation-timing-function:linear;animation-direction:normal}
+.pattern[data-motion=swing] .pattern-emote{animation-name:pswing}
+.pattern[data-motion=orbit] .pattern-emote{animation-name:porbit;animation-timing-function:linear;animation-direction:normal}
+.pattern[data-motion=twinkle] .pattern-emote{animation-name:ptwinkle}
+.pattern[data-motion=flip] .pattern-emote{animation-name:pflip;animation-direction:normal;animation-timing-function:ease-in-out}
+.pattern[data-motion=shake] .pattern-emote{animation-name:pshake;animation-direction:normal}
+.pattern[data-motion=rain] .pattern-emote{animation-name:prain;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=rise] .pattern-emote{animation-name:prise;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=roll] .pattern-emote{animation-name:proll;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=zoom] .pattern-emote{animation-name:pzoom}
+.pattern[data-motion=none] .pattern-emote{animation:none}
+.pattern[data-reverse=yes] .pattern-emote{animation-direction:alternate-reverse}
+.pattern[data-reverse=yes][data-motion=spin] .pattern-emote,.pattern[data-reverse=yes][data-motion=orbit] .pattern-emote,.pattern[data-reverse=yes][data-motion=flip] .pattern-emote,.pattern[data-reverse=yes][data-motion=shake] .pattern-emote,.pattern[data-reverse=yes][data-motion=rain] .pattern-emote,.pattern[data-reverse=yes][data-motion=rise] .pattern-emote,.pattern[data-reverse=yes][data-motion=roll] .pattern-emote{animation-direction:reverse}
+.pattern[data-effect=glow] .pattern-slot{filter:drop-shadow(0 0 3px var(--p-glow))}
+.pattern[data-effect=neon] .pattern-slot{filter:drop-shadow(0 0 2px var(--p-glow)) drop-shadow(0 0 6px var(--p-glow)) saturate(1.2)}
+.pattern[data-effect=shadow] .pattern-slot{filter:drop-shadow(2px 3px 2px #000b)}
+.pattern[data-effect=mono] .pattern-slot{filter:grayscale(1)}
+.pattern[data-effect=sepia] .pattern-slot{filter:sepia(.9)}
+.pattern[data-effect=saturated] .pattern-slot{filter:saturate(1.65) brightness(1.12)}
+.pattern[data-effect=rainbow] .pattern-slot{animation:phue var(--p-speed) linear infinite;animation-delay:var(--p-delay,0s)}
+@keyframes pfloat2{from{transform:translateY(calc(var(--p-travel)*-.5)) rotate(-8deg) scale(.93)}to{transform:translateY(calc(var(--p-travel)*.5)) rotate(9deg) scale(1.08)}}
+@keyframes pdrift2{from{transform:translateX(calc(var(--p-travel)*-1))}to{transform:translateX(var(--p-travel))}}
+@keyframes pbounce{0%,100%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(calc(var(--p-travel)*-1)) scale(.98,1.04)}}
+@keyframes pwave{0%{transform:translateY(calc(var(--p-travel)*-1))}50%{transform:translateY(0) rotate(5deg)}100%{transform:translateY(var(--p-travel))}}
+@keyframes pspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pswing{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes porbit{0%,100%{transform:translate(var(--p-travel),0)}25%{transform:translate(0,var(--p-travel))}50%{transform:translate(calc(var(--p-travel)*-1),0)}75%{transform:translate(0,calc(var(--p-travel)*-1))}}
+@keyframes ptwinkle{0%{opacity:.42;transform:scale(.94)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes pflip{0%,100%{transform:perspective(130px) rotateY(0)}50%{transform:perspective(130px) rotateY(180deg)}}
+@keyframes pshake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(calc(var(--p-travel)*-.45)) rotate(-9deg)}75%{transform:translateX(calc(var(--p-travel)*.45)) rotate(9deg)}}
+@keyframes prain{0%{transform:translateY(calc(var(--p-travel)*-1));opacity:0}20%,80%{opacity:1}100%{transform:translateY(var(--p-travel));opacity:0}}
+@keyframes prise{0%{transform:translateY(var(--p-travel));opacity:0}20%,80%{opacity:1}100%{transform:translateY(calc(var(--p-travel)*-1));opacity:0}}
+@keyframes proll{0%{transform:translateX(calc(var(--p-travel)*-1)) rotate(-180deg);opacity:0}20%,80%{opacity:1}100%{transform:translateX(var(--p-travel)) rotate(180deg);opacity:0}}
+@keyframes pzoom{from{transform:scale(.62);opacity:.65}to{transform:scale(1.35);opacity:1}}
+@keyframes phue{from{filter:hue-rotate(0deg) saturate(1.2)}to{filter:hue-rotate(360deg) saturate(1.2)}}

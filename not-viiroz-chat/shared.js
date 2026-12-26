@@ -1,10 +1,30 @@
-export const DEFAULT_SETTINGS={fontSize:21,width:100,height:100,font:'Segoe UI',opacity:72,radius:12,gap:8,padding:10,badgeSize:19,emoteSize:29,nickWeight:700,nickColor:'twitch',textColor:'#f6f3f5',maxMessages:10,lifetime:120,animation:'slide',speed:260,direction:'down',exitDuration:650,cardColor:'#0c0c0f',personal:true,requireApproval:true};
-export const DEFAULT_PROFILE={color:'#d75b83',opacity:17,size:27,density:5,motion:'float',speed:5,background:'onyx',bgColor:'#24141e',bgColor2:'#101016',bgOpacity:55,backgroundImage:null,layout:'scatter',rotation:-12,emotes:[]};
-export const LIMITS={fontSize:[12,36],width:[45,100],height:[40,100],opacity:[10,100],radius:[0,28],gap:[0,22],padding:[4,20],badgeSize:[12,32],emoteSize:[16,50],nickWeight:[400,800],maxMessages:[1,25],lifetime:[0,600],speed:[0,1000],exitDuration:[0,3000]};
+export const DEFAULT_SETTINGS={fontSize:21,width:100,height:100,font:'Segoe UI',opacity:72,radius:12,gap:8,padding:10,badgeSize:19,emoteSize:29,nickWeight:700,nickColor:'twitch',textColor:'#f6f3f5',maxMessages:10,lifetime:120,animation:'slide',speed:260,direction:'down',exitDuration:650,cardColor:'#0c0c0f',viewerTint:15,personal:true,requireApproval:true};
+export const DEFAULT_PROFILE={color:'#d75b83',accentEnabled:true,opacity:17,size:27,density:5,motion:'float',speed:5,motionAmplitude:8,motionPhase:'stagger',motionReverse:false,visualEffect:'none',background:'onyx',bgColor:'#24141e',bgColor2:'#101016',bgOpacity:55,backgroundImage:null,layout:'scatter',rotation:-12,emotes:[]};
+export const PATTERN_LAYOUTS=[
+ ['scatter','Россыпь'],['grid','Равномерная сетка'],['checker','Шахматный узор'],['bricks','Кирпичная кладка'],
+ ['diagonal','Диагональ ↗'],['diagonalDown','Диагональ ↘'],['cross','Крест'],['zigzag','Зигзаг'],
+ ['wave','Волна'],['doubleWave','Двойная волна'],['ring','Овал'],['diamond','Ромб'],
+ ['burst','Лучи из центра'],['frame','По периметру'],['edges','Сверху и снизу'],['corners','По углам'],
+ ['cornerClusters','Кластеры по углам'],['sideColumns','Две боковые полосы'],['centerline','По центру'],
+ ['top','Сверху'],['bottom','Снизу'],['left','У левого края'],['right','У правого края']
+];
+export const PATTERN_MOTIONS=[
+ ['float','Плавающее'],['drift','В сторону'],['pulse','Пульсация'],['bounce','Подпрыгивание'],
+ ['wave','Волновое движение'],['spin','Вращение'],['swing','Маятник'],['orbit','По кругу'],
+ ['twinkle','Мягкое мерцание'],['flip','Переворот'],['shake','Покачивание'],['rain','Падение'],
+ ['rise','Всплытие'],['roll','Прокатывание'],['zoom','Приближение / удаление'],['none','Без движения']
+];
+export const PATTERN_EFFECTS=[
+ ['none','Оригинал'],['glow','Мягкое свечение'],['neon','Неоновое свечение'],['shadow','Объёмная тень'],
+ ['mono','Чёрно-белый'],['sepia','Сепия'],['saturated','Яркие цвета'],['rainbow','Радужное переливание']
+];
+export const PATTERN_PHASES=[['stagger','По очереди'],['sync','Синхронно'],['random','Вразнобой']];
+const layoutValues=PATTERN_LAYOUTS.map(x=>x[0]),motionValues=PATTERN_MOTIONS.map(x=>x[0]),effectValues=PATTERN_EFFECTS.map(x=>x[0]),phaseValues=PATTERN_PHASES.map(x=>x[0]);
+export const LIMITS={fontSize:[12,36],width:[45,100],height:[40,100],opacity:[10,100],radius:[0,28],gap:[0,22],padding:[4,20],badgeSize:[12,32],emoteSize:[16,50],nickWeight:[400,800],maxMessages:[1,25],lifetime:[0,600],speed:[0,1000],exitDuration:[0,3000],viewerTint:[0,35]};
 const clamp=(v,min,max,fallback)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):fallback;
 const color=(v,f)=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)?v:f;const pick=(v,a,f)=>a.includes(v)?v:f;
 export function cleanSettings(input={}){if(!input||typeof input!=='object')input={};const d={...DEFAULT_SETTINGS};for(const [k,[a,b]] of Object.entries(LIMITS))d[k]=Math.round(clamp(input[k],a,b,d[k]));d.font=pick(input.font,['Segoe UI','Arial','Verdana','Tahoma','Trebuchet MS','system-ui'],d.font);d.nickColor=input.nickColor==='twitch'?'twitch':color(input.nickColor,'twitch');d.textColor=color(input.textColor,d.textColor);d.direction=pick(input.direction,['down','up'],d.direction);d.cardColor=color(input.cardColor,d.cardColor);d.animation=pick(input.animation,['slide','fade','none'],d.animation);d.personal=typeof input.personal==='boolean'?input.personal:d.personal;d.requireApproval=typeof input.requireApproval==='boolean'?input.requireApproval:d.requireApproval;return d}
-export function cleanProfile(input={}){if(!input||typeof input!=='object')input={};return {color:color(input.color,DEFAULT_PROFILE.color),opacity:Math.round(clamp(input.opacity,0,80,17)),size:Math.round(clamp(input.size,12,48,27)),density:Math.round(clamp(input.density,2,8,5)),motion:pick(input.motion,['float','drift','pulse','none'],'float'),speed:clamp(input.speed,2,15,5),background:pick(input.background,['onyx','solid','gradient','image'],'onyx'),bgColor:color(input.bgColor,DEFAULT_PROFILE.bgColor),bgColor2:color(input.bgColor2,DEFAULT_PROFILE.bgColor2),bgOpacity:Math.round(clamp(input.bgOpacity,5,100,55)),backgroundImage:input.backgroundImage?.source==='upload'&&typeof input.backgroundImage.id==='string'&&/^[\w-]{1,128}$/.test(input.backgroundImage.id)?{source:'upload',id:input.backgroundImage.id}:null,layout:pick(input.layout,['scatter','grid','edges','corners','left','right'],'scatter'),rotation:Math.round(clamp(input.rotation,-45,45,-12)),emotes:Array.isArray(input.emotes)?input.emotes.filter(e=>e&&['twitch','7tv','upload','demo'].includes(e.source)&&typeof e.id==='string'&&/^[\w-]{1,128}$/.test(e.id)).slice(0,6).map(({source,id})=>({source,id})):[]}}
+export function cleanProfile(input={}){if(!input||typeof input!=='object')input={};return {color:color(input.color,DEFAULT_PROFILE.color),accentEnabled:typeof input.accentEnabled==='boolean'?input.accentEnabled:DEFAULT_PROFILE.accentEnabled,opacity:Math.round(clamp(input.opacity,0,80,17)),size:Math.round(clamp(input.size,12,48,27)),density:Math.round(clamp(input.density,2,10,5)),motion:pick(input.motion,motionValues,'float'),speed:clamp(input.speed,1,20,5),motionAmplitude:Math.round(clamp(input.motionAmplitude,0,24,8)),motionPhase:pick(input.motionPhase,phaseValues,'stagger'),motionReverse:input.motionReverse===true,visualEffect:pick(input.visualEffect,effectValues,'none'),background:pick(input.background,['onyx','solid','gradient','image'],'onyx'),bgColor:color(input.bgColor,DEFAULT_PROFILE.bgColor),bgColor2:color(input.bgColor2,DEFAULT_PROFILE.bgColor2),bgOpacity:Math.round(clamp(input.bgOpacity,5,100,55)),backgroundImage:input.backgroundImage?.source==='upload'&&typeof input.backgroundImage.id==='string'&&/^[\w-]{1,128}$/.test(input.backgroundImage.id)?{source:'upload',id:input.backgroundImage.id}:null,layout:pick(input.layout,layoutValues,'scatter'),rotation:Math.round(clamp(input.rotation,-45,45,-12)),emotes:Array.isArray(input.emotes)?input.emotes.filter(e=>e&&['twitch','7tv','upload','demo'].includes(e.source)&&typeof e.id==='string'&&/^[\w-]{1,128}$/.test(e.id)).slice(0,6).map(({source,id})=>({source,id})):[]}}
 export const demoEmotes=[{source:'demo',id:'heart',name:'Сердце',emoji:'💗'},{source:'demo',id:'cat',name:'Котик',emoji:'🐈'},{source:'demo',id:'star',name:'Звезда',emoji:'✨'},{source:'demo',id:'cherry',name:'Вишня',emoji:'🍒'},{source:'demo',id:'moon',name:'Луна',emoji:'🌙'},{source:'demo',id:'fire',name:'Огонь',emoji:'🔥'}];
 export const demoMessages=[{id:'d1',userId:'mod',name:'serjlast',color:'#9ed196',badges:[{set_id:'moderator',id:'1'},{set_id:'subscriber',id:'3'}],text:'В бронзе тоже чемпы играют'},{id:'d2',userId:'viewer',name:'darkestrainn',color:'#d6c28d',badges:[{set_id:'subscriber',id:'0'}],text:'@serjlast их много'},{id:'d3',userId:'vip',name:'BrownieSWT',color:'#f49bab',badges:[{set_id:'vip',id:'1'},{set_id:'subscriber',id:'6'}],text:'Вообще обожаю бронзу'},{id:'d4',userId:'mod',name:'serjlast',color:'#9ed196',badges:[{set_id:'moderator',id:'1'},{set_id:'subscriber',id:'3'}],text:'Ахахах, хорошая игра'},{id:'d5',userId:'viewer',name:'1level',color:'#a9c5f2',badges:[],text:'Лучшие люди там'},{id:'d6',userId:'vip',name:'BrownieSWT',color:'#f49bab',badges:[{set_id:'vip',id:'1'},{set_id:'subscriber',id:'6'}],text:'Теперь у меня свой фон! 💗'}];
 export const SAMPLE_PROFILES={vip:{...DEFAULT_PROFILE,emotes:[demoEmotes[0],demoEmotes[1]]},mod:{...DEFAULT_PROFILE,color:'#4b9e83',emotes:[demoEmotes[2]],opacity:14}};
@@ -36,9 +56,40 @@ async function loadImageData(url){
   }finally{clearTimeout(timer)}
  })().catch(err=>{mediaCache.delete(url);throw err});return item.promise
 }
+// Warm a small, shared queue in the background. Recent/selected emotes have
+// priority; actual messages still render immediately and share in-flight fetches.
+const warmSeen=new Set(),warmQueue=[];let warmRunning=0;
+export function planObsWarmup(profiles,seven,recent=[]){
+ const items=[],seen=new Set(),add=item=>{const url=obsMediaUrl(item);if(item?.source!=='7tv'||!url||seen.has(url))return;seen.add(url);items.push(item)};
+ for(const msg of recent.slice(-120).reverse()){
+  const m=msg.data||msg;if(msg.kind&&msg.kind!=='message')continue;
+  const text=m.fragments?.length?m.fragments.filter(f=>f.type!=='emote').map(f=>f.text||'').join(' '):m.text;
+  for(const token of String(text||'').split(/\s+/))if(Object.prototype.hasOwnProperty.call(seven||{},token))add(seven[token]);
+ }
+ for(const profile of Object.values(profiles||{}))for(const item of profile.emotes||[])add(item);
+ for(const name of ['KEKW','OMEGALUL','LULW','PepeLaugh','peepoHey','Pog','PogU','Clap','Sadge','EZ','W','AINTNOWAY'])if(Object.prototype.hasOwnProperty.call(seven||{},name))add(seven[name]);
+ // Current server stores the channel set after the global set; prefer the
+ // tail of that catalog rather than downloading all of its hundreds of images.
+ for(const item of Object.values(seven||{}).reverse())add(item);
+ return items
+}
+function runWarmQueue(){
+ while(warmRunning<2&&warmQueue.length){
+  const url=warmQueue.shift();warmRunning++;
+  loadImageData(url).catch(()=>{}).finally(()=>{warmRunning--;setTimeout(runWarmQueue,100)})
+ }
+}
+export function prewarmObsEmotes(items,limit=40){
+ let count=0;for(const item of items||[]){
+  if(count>=limit||warmSeen.size>=64)break;
+  const url=obsMediaUrl(item);if(item?.source!=='7tv'||!url||warmSeen.has(url))continue;
+  warmSeen.add(url);if(mediaCache.has(url))continue;warmQueue.push(url);count++
+ }
+ if(warmQueue.length)setTimeout(runWarmQueue,40);return count
+}
 export function emoteNode(e,cls='emote'){
  if(!e)return null;if(e.emoji)return el('span',cls,e.emoji);if(typeof e.url!=='string')return null;
- const img=el('img',cls);img.alt=e.name||'';img.title=e.name||'';img.decoding='async';img.referrerPolicy='no-referrer';img.dataset.assetState='loading';img.dataset.assetSource=e.source||'unknown';if(e.name)img.dataset.assetName=e.name;
+ const img=el('img',cls);img.alt=e.name||'';img.title=e.name||'';img.decoding='async';img.referrerPolicy='no-referrer';img.dataset.assetState='loading';img.style.visibility='hidden';img.dataset.assetSource=e.source||'unknown';if(e.name)img.dataset.assetName=e.name;
  const proxy=obsMediaUrl(e),routes=[],seen=new Set();function add(url,kind){if(url&&!seen.has(kind+url)){seen.add(kind+url);routes.push({url,kind})}}
  if(proxy){add(proxy,'data');add(proxy,'worker')}
  add(e.url,'direct');add(e.fallbackUrl,'worker');
@@ -48,7 +99,7 @@ export function emoteNode(e,cls='emote'){
   img.dataset.assetRoute=route.kind;
   if(route.kind==='data'){loadImageData(route.url).then(data=>{img.src=data}).catch(next)}else img.src=route.url
  }
- img.onload=()=>{img.dataset.assetState='loaded'};img.onerror=next;next();return img
+ img.onload=()=>{img.dataset.assetState='loaded';img.style.visibility='visible'};img.onerror=()=>{img.style.visibility='hidden';img.dataset.assetState='loading';next()};next();return img
 }
 export function twitchEmote(id){return `https://static-cdn.jtvnw.net/emoticons/v2/${encodeURIComponent(id)}/default/dark/2.0`}
 export function sevenEmote(id){return `https://cdn.7tv.app/emote/${encodeURIComponent(id)}/2x.webp`}
@@ -57,23 +108,70 @@ function addTextWith7TV(parent,text,mapping){for(const token of String(text||'')
 function rgba(hex,opacity){const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${opacity})`}
 function mix(a,b,t){const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);return '#'+[16,8,0].map(k=>Math.round((x>>k&255)*t+(y>>k&255)*(1-t)).toString(16).padStart(2,'0')).join('')}
 export function patternPositions(layout,density){
- const out=[],n=Math.max(2,Math.min(8,density));
+ const out=[],n=Math.max(2,Math.min(10,Math.round(Number(density)||5)));
+ const add=(x,y)=>{const a=Math.round(Math.max(0,Math.min(100,x))*100)/100,b=Math.round(Math.max(0,Math.min(100,y))*100)/100;if(!out.some(p=>p[0]===a&&p[1]===b))out.push([a,b])};
+ const evenly=i=>8+84*i/(n-1);
  if(layout==='corners')return [[7,16],[93,16],[7,84],[93,84]];
- for(let i=0;i<n;i++){
-   let x=(i+.5)*100/n;
-   if(layout==='grid')out.push([x,24],[x,76]);
-   else if(layout==='edges')out.push([x,9],[x,91]);
-   else if(layout==='left'||layout==='right'){let a=layout==='left'?8:92;out.push([a,10+80*i/(n-1)])}
-   else out.push([x,18+(i*37)%57],[Math.max(3,Math.min(97,x+(i%2?7:-7))),25+(i*53+29)%65]);
+ if(layout==='cornerClusters'){
+  for(const x of [7,93])for(const y of [15,85]){
+   add(x,y);add(x<50?x+10:x-10,y<50?y+17:y-17);
+   if(n>=6)add(x<50?x+17:x-17,y)
+  }return out
  }
+ if(layout==='checker'){
+  for(let row=0;row<3;row++)for(let col=0;col<n;col++)if((row+col)%2===0)add((col+.5)*100/n,16+34*row);
+  return out
+ }
+ if(['ring','diamond','burst'].includes(layout)){
+  const count=Math.max(6,n*2);
+  for(let i=0;i<count;i++){
+   const angle=i*2*Math.PI/count,cos=Math.cos(angle),sin=Math.sin(angle);
+   const scale=layout==='diamond'?1/(Math.abs(cos)+Math.abs(sin)):layout==='burst'?(i%2?.46:1):1;
+   add(50+42*cos*scale,50+36*sin*scale)
+  }
+  return out
+ }
+ for(let i=0;i<n;i++){
+   const x=(i+.5)*100/n,t=i/(n-1);
+   switch(layout){
+    case 'grid':add(x,24);add(x,76);break;
+    case 'bricks':add(x-20/n,25);add(x+20/n,75);break;
+    case 'diagonal':add(evenly(i),84-68*t);break;
+    case 'diagonalDown':add(evenly(i),16+68*t);break;
+    case 'cross':add(evenly(i),16+68*t);add(evenly(i),84-68*t);break;
+    case 'zigzag':add(evenly(i),i%2?78:22);break;
+    case 'wave':add(evenly(i),50+31*Math.sin(t*2*Math.PI));break;
+    case 'doubleWave':add(evenly(i),50+31*Math.sin(t*2*Math.PI+.4));add(evenly(i),50-31*Math.sin(t*2*Math.PI+.4));break;
+    case 'frame':add(x,9);add(x,91);break;
+    case 'edges':add(x,9);add(x,91);break;
+    case 'top':add(x,15);break;
+    case 'bottom':add(x,85);break;
+    case 'centerline':add(x,50);break;
+    case 'left':add(8,10+80*t);break;
+    case 'right':add(92,10+80*t);break;
+    case 'sideColumns':add(8,10+80*t);add(92,10+80*t);break;
+    default:add(x,18+(i*37)%57);add(Math.max(3,Math.min(97,x+(i%2?7:-7))),25+(i*53+29)%65)
+   }
+ }
+ if(layout==='frame'){add(4,50);add(96,50)}
  return out
+}
+export function patternDelay(phase,index,count,speed){
+ if(phase==='sync')return 0;
+ const t=phase==='random'?((index*.61803398875+.19)%1):index/Math.max(1,count);
+ return -Math.round(t*speed*1000)/1000
 }
 export function createCard(m,settings,profiles={},badges={},seven={},ownerId=''){
  const card=el('div','chat-card');card.dataset.id=m.id||'';card.dataset.user=m.userId||'';const tags=m.badges||[];const vip=(ownerId&&String(m.userId)===String(ownerId))||tags.some(b=>['moderator','vip','broadcaster'].includes(b.set_id));const raw=settings.personal&&vip?profiles[String(m.userId)]:null;card.dataset.profileState=!settings.personal?'disabled':raw?'applied':!vip?'role':'missing';
+ const nick=color(settings.nickColor==='twitch'?m.color:settings.nickColor,'#e5b3c1'),base=color(settings.cardColor,DEFAULT_SETTINGS.cardColor),alpha=clamp(settings.opacity,10,100,DEFAULT_SETTINGS.opacity)/100;
+ // Ordinary and uncustomized cards follow the visible nickname color, at
+ // intentionally low saturation so the message remains easy to read on stream.
+ if(!raw){const strength=clamp(settings.viewerTint,0,35,DEFAULT_SETTINGS.viewerTint)/100;card.style.background=strength>0?`linear-gradient(105deg,${rgba(mix(nick,base,strength),alpha)},${rgba(base,alpha)} 86%)`:rgba(base,alpha)}
+
  if(raw){
   const profile={...raw,...cleanProfile(raw),emotes:raw.emotes||[],backgroundImage:raw.backgroundImage};
-  const alpha=settings.opacity/100;card.classList.add('personalized');card.dataset.background=profile.background;card.dataset.patternCount=String(profile.emotes.length);card.dataset.backgroundImage=profile.backgroundImage?.url?'yes':'no';card.dataset.patternOpacity=String(profile.opacity);card.style.setProperty('--accent',profile.color);card.style.setProperty('--accent-line',rgba(profile.color,.55));
-  let background=`linear-gradient(105deg,${rgba(mix(profile.color,'#0f0d10',.23),alpha)},${rgba(settings.cardColor||'#0c0c0f',alpha)} 88%)`;
+  card.classList.add('personalized');card.dataset.background=profile.background;card.dataset.patternCount=String(profile.emotes.length);card.dataset.backgroundImage=profile.backgroundImage?.url?'yes':'no';card.dataset.patternOpacity=String(profile.opacity);card.dataset.accent=profile.accentEnabled?'on':'off';card.style.setProperty('--accent',profile.accentEnabled?profile.color:base);card.style.setProperty('--accent-line',profile.accentEnabled?rgba(profile.color,.55):'transparent');
+  let background=profile.accentEnabled?`linear-gradient(105deg,${rgba(mix(profile.color,'#0f0d10',.23),alpha)},${rgba(base,alpha)} 88%)`:rgba(base,alpha);
   if(profile.background==='solid'||profile.background==='image')background=rgba(profile.bgColor,alpha);
   if(profile.background==='gradient')background=`linear-gradient(110deg,${rgba(profile.bgColor,alpha)},${rgba(profile.bgColor2,alpha)})`;
   card.style.background=background;
@@ -81,11 +179,12 @@ export function createCard(m,settings,profiles={},badges={},seven={},ownerId='')
    const image=emoteNode(profile.backgroundImage,'card-bg');if(image){image.style.opacity=profile.bgOpacity/100;card.append(image,el('div','card-shade'))}
   }
   if(profile.emotes.length){
-    const pat=el('div','pattern');pat.style.setProperty('--p-opacity',profile.opacity/100);pat.style.setProperty('--p-size',profile.size+'px');pat.style.setProperty('--p-speed',profile.speed+'s');pat.style.setProperty('--p-angle',profile.rotation+'deg');pat.dataset.motion=profile.motion;
-    patternPositions(profile.layout,profile.density).forEach(([x,y],i)=>{const emoji=emoteNode(profile.emotes[i%profile.emotes.length],'pattern-emote');if(emoji){const slot=el('div','pattern-slot');slot.style.left=x+'%';slot.style.top=y+'%';emoji.style.setProperty('--i',i);slot.append(emoji);pat.append(slot)}});card.append(pat)
+    const pat=el('div','pattern');pat.style.setProperty('--p-opacity',profile.opacity/100);pat.style.setProperty('--p-size',profile.size+'px');pat.style.setProperty('--p-speed',profile.speed+'s');pat.style.setProperty('--p-angle',profile.rotation+'deg');pat.style.setProperty('--p-travel',profile.motionAmplitude+'px');pat.style.setProperty('--p-glow',profile.accentEnabled?rgba(profile.color,.85):'rgba(255,255,255,.7)');pat.dataset.motion=profile.motion;pat.dataset.effect=profile.visualEffect;pat.dataset.reverse=profile.motionReverse?'yes':'no';
+    const positions=patternPositions(profile.layout,profile.density);
+    positions.forEach(([x,y],i)=>{const emoji=emoteNode(profile.emotes[i%profile.emotes.length],'pattern-emote');if(emoji){const slot=el('div','pattern-slot');slot.style.left=x+'%';slot.style.top=y+'%';slot.style.setProperty('--p-delay',patternDelay(profile.motionPhase,i,positions.length,profile.speed)+'s');emoji.style.setProperty('--i',i);slot.append(emoji);pat.append(slot)}});card.append(pat)
   }
  }
- const content=el('div','chat-content'),line=el('div','identity');for(const b of tags){const badge=badges[b.set_id+':'+b.id];if(badge){const i=el('img','chat-badge');i.src=badge;i.alt=b.set_id;i.title=b.set_id;i.onerror=()=>i.remove();line.append(i)}else if(badgeRoles[b.set_id]){const [glyph,c,desc]=badgeRoles[b.set_id];const i=el('span','fake-badge',glyph);i.style.background=c;i.title=desc;line.append(i)}}const name=el('span','chat-name',m.name);name.style.color=settings.nickColor==='twitch'?(m.color||'#e5b3c1'):settings.nickColor;line.append(name);const body=el('div','chat-text');if(m.fragments?.length){for(const f of m.fragments){if(f.type==='emote'&&f.id){const i=emoteNode({source:'twitch',id:f.id,url:twitchEmote(f.id),name:f.text});if(i)body.append(i)}else addTextWith7TV(body,f.text,seven)}}else addTextWith7TV(body,m.text,seven);content.append(line,body);card.append(content);return card}
+ const content=el('div','chat-content'),line=el('div','identity');for(const b of tags){const badge=badges[b.set_id+':'+b.id];if(badge){const i=el('img','chat-badge');i.src=badge;i.alt=b.set_id;i.title=b.set_id;i.onerror=()=>i.remove();line.append(i)}else if(badgeRoles[b.set_id]){const [glyph,c,desc]=badgeRoles[b.set_id];const i=el('span','fake-badge',glyph);i.style.background=c;i.title=desc;line.append(i)}}const name=el('span','chat-name',m.name);name.style.color=nick;line.append(name);const body=el('div','chat-text');if(m.fragments?.length){for(const f of m.fragments){if(f.type==='emote'&&f.id){const i=emoteNode({source:'twitch',id:f.id,url:twitchEmote(f.id),name:f.text});if(i)body.append(i)}else addTextWith7TV(body,f.text,seven)}}else addTextWith7TV(body,m.text,seven);content.append(line,body);card.append(content);return card}
 
 export function retireCard(card,duration){
  if(card.classList.contains('leaving'))return;
