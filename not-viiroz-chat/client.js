@@ -1,4 +1,4 @@
-import {API_BASE} from './config.js?v=028';
+import {API_BASE} from './config.js?v=029';
 export const apiBase=(API_BASE||location.origin).replace(/\/$/,'');
 export const token=()=>sessionStorage.getItem('viiroz.session')||'';
 export function setToken(x){if(x)sessionStorage.setItem('viiroz.session',x);else sessionStorage.removeItem('viiroz.session')}
