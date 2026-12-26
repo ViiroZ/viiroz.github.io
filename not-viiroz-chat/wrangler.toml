@@ -1,0 +1,18 @@
+name = "not-viiroz-chat"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+FRONTEND_URL = "https://viiroz.github.io/not-viiroz-chat/"
+PUBLIC_WORKER_URL = "https://not-viiroz-chat.not-viiroz.workers.dev"
+TWITCH_CHANNEL_LOGIN = "not_viiroz"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "not-viiroz-chat"
+database_id = "f18a2351-1e87-43e1-9d7e-cb11a6742afe"
+
+[triggers]
+crons = ["*/30 * * * *"]
