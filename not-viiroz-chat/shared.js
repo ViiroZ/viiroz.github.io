@@ -44,14 +44,14 @@ async function loadImageData(url){
  if(mediaCache.has(url)){const item=mediaCache.get(url);mediaCache.delete(url);mediaCache.set(url,item);return item.promise}
  const item={bytes:0,promise:null};mediaCache.set(url,item);
  item.promise=(async()=>{
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9000);
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),url.includes('/asset/')?45000:9000);
   try{
    const r=await fetch(url,{mode:'cors',credentials:'omit',signal:controller.signal});
    if(!r.ok||!/^image\/(png|gif|webp|avif|jpeg)(;|$)/i.test(r.headers.get('Content-Type')||''))throw Error('image response '+r.status);
-   const blob=await r.blob();if(!blob.size||blob.size>5*1024*1024)throw Error('image size');
+   const blob=await r.blob();if(!blob.size||blob.size>(url.includes('/asset/')?20:5)*1024*1024)throw Error('image size');
    const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)});
    item.bytes=data.length;mediaCacheBytes+=item.bytes;
-   for(const [key,old] of mediaCache){if(mediaCacheBytes<=32*1024*1024&&mediaCache.size<=96)break;if(key===url||!old.bytes)continue;mediaCache.delete(key);mediaCacheBytes-=old.bytes}
+   for(const [key,old] of mediaCache){if(mediaCacheBytes<=64*1024*1024&&mediaCache.size<=96)break;if(key===url||!old.bytes)continue;mediaCache.delete(key);mediaCacheBytes-=old.bytes}
    return data
   }finally{clearTimeout(timer)}
  })().catch(err=>{mediaCache.delete(url);throw err});return item.promise
