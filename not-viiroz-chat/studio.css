@@ -3,3 +3,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .savebar{position:sticky;top:8px;z-index:5;margin:0 0 16px;padding:10px 12px;border:1px solid #41404a;border-radius:10px;background:#1e1d23;box-shadow:0 3px 12px #0005}
 .savebar+.group{margin-top:0;border-top:0;padding-top:0}
 .control-panel .control select{margin-top:5px}
+
+/* Non-destructive background crop editor. The original and the actual
+   message crop remain linked; no canvas re-encoding or lost animation. */
+.crop-editor{margin:12px 0;padding:13px;border:1px solid #47404d;border-radius:10px;background:#17171b}
+.crop-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.crop-header button{font-size:11px;padding:5px 8px}
+.crop-overview-wrap{display:flex;align-items:center;justify-content:center;min-height:44px;background:#111115;border-radius:8px;padding:5px;margin:9px 0}
+.crop-overview{position:relative;display:inline-block;max-width:100%;line-height:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;border-radius:5px}
+.crop-overview:active,.crop-frame:active{cursor:grabbing}
+.crop-source-img{display:block;max-width:100%;max-height:240px;width:auto;height:auto;user-select:none;pointer-events:none}
+.crop-selection{position:absolute;border:2px solid #f48da5;box-shadow:0 0 0 999px #000a,inset 0 0 0 1px #171217;pointer-events:none;box-sizing:border-box}
+.crop-overview[data-ready=no] .crop-selection{display:none}
+.crop-frame{width:100%;aspect-ratio:5.5;overflow:hidden;position:relative;border-radius:9px;background:#0d0d11;outline:1px solid #423845;touch-action:none;cursor:grab;margin:7px 0 10px}
+.crop-frame-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
+.crop-sliders .control{margin:10px 0}

@@ -1,5 +1,5 @@
 export const DEFAULT_SETTINGS={fontSize:21,width:100,height:100,font:'Segoe UI',opacity:72,radius:12,gap:8,padding:10,badgeSize:19,emoteSize:29,nickWeight:700,nickColor:'twitch',textColor:'#f6f3f5',maxMessages:10,lifetime:120,animation:'slide',speed:260,direction:'down',exitDuration:650,cardColor:'#0c0c0f',viewerTint:15,personal:true,requireApproval:true};
-export const DEFAULT_PROFILE={color:'#d75b83',accentEnabled:true,opacity:17,size:27,density:5,motion:'float',speed:5,motionAmplitude:8,motionPhase:'stagger',motionReverse:false,visualEffect:'none',background:'onyx',bgColor:'#24141e',bgColor2:'#101016',bgOpacity:55,backgroundImage:null,layout:'scatter',rotation:-12,emotes:[]};
+export const DEFAULT_PROFILE={color:'#d75b83',accentEnabled:true,opacity:17,size:27,density:5,motion:'float',speed:5,motionAmplitude:8,motionPhase:'stagger',motionReverse:false,visualEffect:'none',background:'onyx',bgColor:'#24141e',bgColor2:'#101016',bgOpacity:55,cropX:50,cropY:50,cropZoom:100,backgroundImage:null,layout:'scatter',rotation:-12,emotes:[]};
 export const PATTERN_LAYOUTS=[
  ['scatter','Россыпь'],['grid','Равномерная сетка'],['checker','Шахматный узор'],['bricks','Кирпичная кладка'],
  ['diagonal','Диагональ ↗'],['diagonalDown','Диагональ ↘'],['cross','Крест'],['zigzag','Зигзаг'],
@@ -24,7 +24,7 @@ export const LIMITS={fontSize:[12,36],width:[45,100],height:[40,100],opacity:[10
 const clamp=(v,min,max,fallback)=>Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):fallback;
 const color=(v,f)=>typeof v==='string'&&/^#[a-f0-9]{6}$/i.test(v)?v:f;const pick=(v,a,f)=>a.includes(v)?v:f;
 export function cleanSettings(input={}){if(!input||typeof input!=='object')input={};const d={...DEFAULT_SETTINGS};for(const [k,[a,b]] of Object.entries(LIMITS))d[k]=Math.round(clamp(input[k],a,b,d[k]));d.font=pick(input.font,['Segoe UI','Arial','Verdana','Tahoma','Trebuchet MS','system-ui'],d.font);d.nickColor=input.nickColor==='twitch'?'twitch':color(input.nickColor,'twitch');d.textColor=color(input.textColor,d.textColor);d.direction=pick(input.direction,['down','up'],d.direction);d.cardColor=color(input.cardColor,d.cardColor);d.animation=pick(input.animation,['slide','fade','none'],d.animation);d.personal=typeof input.personal==='boolean'?input.personal:d.personal;d.requireApproval=typeof input.requireApproval==='boolean'?input.requireApproval:d.requireApproval;return d}
-export function cleanProfile(input={}){if(!input||typeof input!=='object')input={};return {color:color(input.color,DEFAULT_PROFILE.color),accentEnabled:typeof input.accentEnabled==='boolean'?input.accentEnabled:DEFAULT_PROFILE.accentEnabled,opacity:Math.round(clamp(input.opacity,0,80,17)),size:Math.round(clamp(input.size,12,48,27)),density:Math.round(clamp(input.density,2,10,5)),motion:pick(input.motion,motionValues,'float'),speed:clamp(input.speed,1,20,5),motionAmplitude:Math.round(clamp(input.motionAmplitude,0,24,8)),motionPhase:pick(input.motionPhase,phaseValues,'stagger'),motionReverse:input.motionReverse===true,visualEffect:pick(input.visualEffect,effectValues,'none'),background:pick(input.background,['onyx','solid','gradient','image'],'onyx'),bgColor:color(input.bgColor,DEFAULT_PROFILE.bgColor),bgColor2:color(input.bgColor2,DEFAULT_PROFILE.bgColor2),bgOpacity:Math.round(clamp(input.bgOpacity,5,100,55)),backgroundImage:input.backgroundImage?.source==='upload'&&typeof input.backgroundImage.id==='string'&&/^[\w-]{1,128}$/.test(input.backgroundImage.id)?{source:'upload',id:input.backgroundImage.id}:null,layout:pick(input.layout,layoutValues,'scatter'),rotation:Math.round(clamp(input.rotation,-45,45,-12)),emotes:Array.isArray(input.emotes)?input.emotes.filter(e=>e&&['twitch','7tv','upload','demo'].includes(e.source)&&typeof e.id==='string'&&/^[\w-]{1,128}$/.test(e.id)).slice(0,6).map(({source,id})=>({source,id})):[]}}
+export function cleanProfile(input={}){if(!input||typeof input!=='object')input={};return {color:color(input.color,DEFAULT_PROFILE.color),accentEnabled:typeof input.accentEnabled==='boolean'?input.accentEnabled:DEFAULT_PROFILE.accentEnabled,opacity:Math.round(clamp(input.opacity,0,80,17)),size:Math.round(clamp(input.size,12,48,27)),density:Math.round(clamp(input.density,2,10,5)),motion:pick(input.motion,motionValues,'float'),speed:clamp(input.speed,1,20,5),motionAmplitude:Math.round(clamp(input.motionAmplitude,0,24,8)),motionPhase:pick(input.motionPhase,phaseValues,'stagger'),motionReverse:input.motionReverse===true,visualEffect:pick(input.visualEffect,effectValues,'none'),background:pick(input.background,['onyx','solid','gradient','image'],'onyx'),bgColor:color(input.bgColor,DEFAULT_PROFILE.bgColor),bgColor2:color(input.bgColor2,DEFAULT_PROFILE.bgColor2),bgOpacity:Math.round(clamp(input.bgOpacity,5,100,55)),cropX:Math.round(clamp(input.cropX,0,100,50)),cropY:Math.round(clamp(input.cropY,0,100,50)),cropZoom:Math.round(clamp(input.cropZoom,100,400,100)),backgroundImage:input.backgroundImage?.source==='upload'&&typeof input.backgroundImage.id==='string'&&/^[\w-]{1,128}$/.test(input.backgroundImage.id)?{source:'upload',id:input.backgroundImage.id}:null,layout:pick(input.layout,layoutValues,'scatter'),rotation:Math.round(clamp(input.rotation,-45,45,-12)),emotes:Array.isArray(input.emotes)?input.emotes.filter(e=>e&&['twitch','7tv','upload','demo'].includes(e.source)&&typeof e.id==='string'&&/^[\w-]{1,128}$/.test(e.id)).slice(0,6).map(({source,id})=>({source,id})):[]}}
 export const demoEmotes=[{source:'demo',id:'heart',name:'Сердце',emoji:'💗'},{source:'demo',id:'cat',name:'Котик',emoji:'🐈'},{source:'demo',id:'star',name:'Звезда',emoji:'✨'},{source:'demo',id:'cherry',name:'Вишня',emoji:'🍒'},{source:'demo',id:'moon',name:'Луна',emoji:'🌙'},{source:'demo',id:'fire',name:'Огонь',emoji:'🔥'}];
 export const demoMessages=[{id:'d1',userId:'mod',name:'serjlast',color:'#9ed196',badges:[{set_id:'moderator',id:'1'},{set_id:'subscriber',id:'3'}],text:'В бронзе тоже чемпы играют'},{id:'d2',userId:'viewer',name:'darkestrainn',color:'#d6c28d',badges:[{set_id:'subscriber',id:'0'}],text:'@serjlast их много'},{id:'d3',userId:'vip',name:'BrownieSWT',color:'#f49bab',badges:[{set_id:'vip',id:'1'},{set_id:'subscriber',id:'6'}],text:'Вообще обожаю бронзу'},{id:'d4',userId:'mod',name:'serjlast',color:'#9ed196',badges:[{set_id:'moderator',id:'1'},{set_id:'subscriber',id:'3'}],text:'Ахахах, хорошая игра'},{id:'d5',userId:'viewer',name:'1level',color:'#a9c5f2',badges:[],text:'Лучшие люди там'},{id:'d6',userId:'vip',name:'BrownieSWT',color:'#f49bab',badges:[{set_id:'vip',id:'1'},{set_id:'subscriber',id:'6'}],text:'Теперь у меня свой фон! 💗'}];
 export const SAMPLE_PROFILES={vip:{...DEFAULT_PROFILE,emotes:[demoEmotes[0],demoEmotes[1]]},mod:{...DEFAULT_PROFILE,color:'#4b9e83',emotes:[demoEmotes[2]],opacity:14}};
@@ -161,12 +161,37 @@ export function patternDelay(phase,index,count,speed){
  const t=phase==='random'?((index*.61803398875+.19)%1):index/Math.max(1,count);
  return -Math.round(t*speed*1000)/1000
 }
+// Crop metadata is non-destructive. The same geometry drives the source
+// overview, studio preview, and live cards, including animated GIF/WebP.
+export function cropGeometry(imageWidth,imageHeight,targetAspect,profile={}){
+ const iw=Number(imageWidth),ih=Number(imageHeight),aspect=Number(targetAspect);
+ if(!(iw>0&&ih>0&&aspect>0))return {left:0,top:0,width:1,height:1};
+ const zoom=clamp(profile.cropZoom,100,400,100)/100,ratio=iw/ih;
+ const width=Math.min(1,aspect/ratio)/zoom,height=Math.min(1,ratio/aspect)/zoom;
+ return {left:(1-width)*clamp(profile.cropX,0,100,50)/100,top:(1-height)*clamp(profile.cropY,0,100,50)/100,width,height}
+}
+export function cropFocusFromRect(left,top,geometry,profile={}){
+ return {
+  cropX:geometry.width<.99999?Math.round(clamp(left/(1-geometry.width)*100,0,100,50)):Math.round(clamp(profile.cropX,0,100,50)),
+  cropY:geometry.height<.99999?Math.round(clamp(top/(1-geometry.height)*100,0,100,50)):Math.round(clamp(profile.cropY,0,100,50))
+ }
+}
+export function applyBackgroundCrop(image,profile={}){
+ const x=Math.round(clamp(profile.cropX,0,100,50)),y=Math.round(clamp(profile.cropY,0,100,50)),zoom=clamp(profile.cropZoom,100,400,100)/100;
+ image.style.objectPosition=`${x}% ${y}%`;image.style.transformOrigin=`${x}% ${y}%`;image.style.transform=`scale(${zoom})`;return image
+}
 export function createCard(m,settings,profiles={},badges={},seven={},ownerId=''){
  const card=el('div','chat-card');card.dataset.id=m.id||'';card.dataset.user=m.userId||'';const tags=m.badges||[];const vip=(ownerId&&String(m.userId)===String(ownerId))||tags.some(b=>['moderator','vip','broadcaster'].includes(b.set_id));const raw=settings.personal&&vip?profiles[String(m.userId)]:null;card.dataset.profileState=!settings.personal?'disabled':raw?'applied':!vip?'role':'missing';
  const nick=color(settings.nickColor==='twitch'?m.color:settings.nickColor,'#e5b3c1'),base=color(settings.cardColor,DEFAULT_SETTINGS.cardColor),alpha=clamp(settings.opacity,10,100,DEFAULT_SETTINGS.opacity)/100;
  // Ordinary and uncustomized cards follow the visible nickname color, at
  // intentionally low saturation so the message remains easy to read on stream.
- if(!raw){const strength=clamp(settings.viewerTint,0,35,DEFAULT_SETTINGS.viewerTint)/100;card.style.background=strength>0?`linear-gradient(105deg,${rgba(mix(nick,base,strength),alpha)},${rgba(base,alpha)} 86%)`:rgba(base,alpha)}
+ if(!raw){
+  // The tinted layer has its own opacity: reducing the neutral background
+  // opacity must not erase the user's nickname colour on a game scene.
+  const strength=clamp(settings.viewerTint,0,35,DEFAULT_SETTINGS.viewerTint)/100;
+  const tint=Math.round(Math.min(.64,strength*2)*1000)/1000;
+  card.style.background=tint>0?`linear-gradient(105deg,${rgba(nick,tint)} 0%,${rgba(nick,Math.round(tint*.52*1000)/1000)} 38%,${rgba(nick,0)} 92%), ${rgba(base,alpha)}`:rgba(base,alpha)
+ }
 
  if(raw){
   const profile={...raw,...cleanProfile(raw),emotes:raw.emotes||[],backgroundImage:raw.backgroundImage};
@@ -176,7 +201,7 @@ export function createCard(m,settings,profiles={},badges={},seven={},ownerId='')
   if(profile.background==='gradient')background=`linear-gradient(110deg,${rgba(profile.bgColor,alpha)},${rgba(profile.bgColor2,alpha)})`;
   card.style.background=background;
   if(profile.background==='image'&&profile.backgroundImage?.url){
-   const image=emoteNode(profile.backgroundImage,'card-bg');if(image){image.style.opacity=profile.bgOpacity/100;card.append(image,el('div','card-shade'))}
+   const image=emoteNode(profile.backgroundImage,'card-bg');if(image){image.style.opacity=profile.bgOpacity/100;applyBackgroundCrop(image,profile);card.append(image,el('div','card-shade'))}
   }
   if(profile.emotes.length){
     const pat=el('div','pattern');pat.style.setProperty('--p-opacity',profile.opacity/100);pat.style.setProperty('--p-size',profile.size+'px');pat.style.setProperty('--p-speed',profile.speed+'s');pat.style.setProperty('--p-angle',profile.rotation+'deg');pat.style.setProperty('--p-travel',profile.motionAmplitude+'px');pat.style.setProperty('--p-glow',profile.accentEnabled?rgba(profile.color,.85):'rgba(255,255,255,.7)');pat.dataset.motion=profile.motion;pat.dataset.effect=profile.visualEffect;pat.dataset.reverse=profile.motionReverse?'yes':'no';
