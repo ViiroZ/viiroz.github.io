@@ -87,3 +87,20 @@ img[data-asset-state="loading"]{visibility:hidden!important}
 .chat-card[data-message-layout="inline"] .chat-text {
   display:inline;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
 }
+
+
+/* Each separate card shows its own slice of the same logical background.
+   The card itself remains the clip, including its radius and the gap. */
+.background-continuation{position:absolute;top:var(--series-top,0px);left:0;right:0;height:var(--series-height,100%);overflow:hidden;pointer-events:none;z-index:0}
+
+/* Sequential cascades: start order is calculated from slot X coordinates.
+   The reverse toggle changes the order, rather than reversing time. */
+.pattern[data-motion=cascadeDown] .pattern-emote{animation-name:pcascadeDown;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeUp] .pattern-emote{animation-name:pcascadeUp;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeDiagonalDown] .pattern-emote{animation-name:pcascadeDiagonalDown;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeDiagonalUp] .pattern-emote{animation-name:pcascadeDiagonalUp;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-reverse=yes][data-motion=cascadeDown] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeUp] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeDiagonalDown] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeDiagonalUp] .pattern-emote{animation-direction:normal}
+@keyframes pcascadeDown{0%{transform:translateY(calc(var(--p-travel)*-2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translateY(calc(var(--p-travel)*2));opacity:0}}
+@keyframes pcascadeUp{0%{transform:translateY(calc(var(--p-travel)*2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translateY(calc(var(--p-travel)*-2));opacity:0}}
+@keyframes pcascadeDiagonalDown{0%{transform:translate(calc(var(--p-travel)*1.6),calc(var(--p-travel)*-2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translate(calc(var(--p-travel)*-1.6),calc(var(--p-travel)*2));opacity:0}}
+@keyframes pcascadeDiagonalUp{0%{transform:translate(calc(var(--p-travel)*1.6),calc(var(--p-travel)*2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translate(calc(var(--p-travel)*-1.6),calc(var(--p-travel)*-2));opacity:0}}
