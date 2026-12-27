@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Viiroz Chat — оформление Twitch
 // @namespace    https://viiroz.github.io/not-viiroz-chat/
-// @version      0.1.2
+// @version      0.1.3
 // @description  Карточки not_viiroz из студии чата. Не заменяет чат, не требует ключа OBS.
 // @match        https://www.twitch.tv/*
 // @match        https://twitch.tv/*
@@ -596,7 +596,7 @@ function startViirozChat(){
   panel=document.createElement('div');panel.id='vcz-ui';
   panel.className=manual?'vcz-manual':'vcz-menu';
   button=document.createElement('button');button.type='button';button.className='vcz-toggle';button.title='Оформление чата not_viiroz';
-  const labelText=document.createElement('span');labelText.textContent='Оформление Viiroz Chat';
+  const labelText=document.createElement('span');labelText.textContent='Оформление чата not_viiroz';
   modeLabel=document.createElement('span');modeLabel.className='vcz-mode';
   const chevron=document.createElement('span');chevron.className='vcz-chevron';chevron.textContent='›';chevron.setAttribute('aria-hidden','true');
   button.append(labelText,modeLabel,chevron);
@@ -609,7 +609,7 @@ function startViirozChat(){
   const studio=document.createElement('a');studio.href=SITE;studio.target='_blank';studio.rel='noopener noreferrer';studio.textContent='Студия чата';inner.append(refresh,studio);
   button.setAttribute('aria-controls',inner.id);button.setAttribute('aria-expanded',String(manual));
   button.onclick=()=>{if(manual){removeUI();return}inner.hidden=!inner.hidden;button.setAttribute('aria-expanded',String(!inner.hidden))};
-  if(manual){chevron.textContent='×';button.title='Закрыть настройки';button.setAttribute('aria-label','Закрыть настройки Viiroz Chat')}
+  if(manual){chevron.textContent='×';button.title='Закрыть настройки';button.setAttribute('aria-label','Закрыть настройки оформления чата not_viiroz')}
   panel.append(button,inner);
   if(manual)document.body.append(panel);
   else anchor.parentElement.insertBefore(panel,anchor.nextSibling);
@@ -700,9 +700,9 @@ function startViirozChat(){
  document.addEventListener('load',e=>{if(active&&e.target?.closest?.(ROW_SELECTOR)&&!e.target.closest('.vcz-decoration')){markRoomDirty(e.target);scheduleScan()}},true);
  document.addEventListener('click',e=>{if(!e.target?.closest?.('#vcz-ui'))scheduleMenu()},true);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&manualMode)removeUI();else if(e.key==='Enter'||e.key===' '||e.key==='Escape')scheduleMenu()},true);
- GM_registerMenuCommand('Viiroz Chat: настройки',()=>{if(active){if(manualMode)removeUI();else makeUI(null,true)}});
- GM_registerMenuCommand('Viiroz Chat: включить / выключить',()=>setOption('enabled',!opts.enabled));
- GM_registerMenuCommand('Viiroz Chat: обновить оформления',()=>sync(true));
+ GM_registerMenuCommand('Оформление чата not_viiroz: настройки',()=>{if(active){if(manualMode)removeUI();else makeUI(null,true)}});
+ GM_registerMenuCommand('Оформление чата not_viiroz: включить / выключить',()=>setOption('enabled',!opts.enabled));
+ GM_registerMenuCommand('Оформление чата not_viiroz: обновить оформления',()=>sync(true));
  setInterval(()=>{route();if(active){attachSettings();sync();if(opts.enabled&&config)scheduleScan()}},1000);
  route()
 }

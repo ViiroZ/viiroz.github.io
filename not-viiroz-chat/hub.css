@@ -60,3 +60,27 @@
 .music-now .music-duration{display:none}
 
 @media(max-width:770px){.music-now .music-cover{grid-row:auto}}
+
+/* Installation entry point on both Hub pages. */
+.hub-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
+.hub-extension{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;color:#e8a4b4;background:#211c23;border:1px solid #55404c;padding:9px 13px;border-radius:8px}
+.hub-extension:hover{background:#35242f;border-color:#a75267}
+.hub-extension span{font-size:13px;line-height:1}
+.hub-extension-dialog{width:min(460px,calc(100vw - 28px));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;padding:23px;margin:auto;background:#1b1b20;color:var(--text);border:1px solid #413843;border-radius:15px;box-shadow:0 20px 70px #0009}
+.hub-extension-dialog::backdrop{background:#0b0b10b8;backdrop-filter:blur(4px)}
+.hub-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hub-dialog-heading h2{font-size:20px;margin:0}
+.hub-dialog-close{width:32px;height:32px;flex:none;padding:0;font-size:23px;line-height:1;font-weight:400;background:#28252f;border-color:#403b47}
+.hub-install-step{margin-top:19px;padding-top:16px;border-top:1px solid var(--line)}
+.hub-install-step h3,.hub-install-help h3{margin:0 0 9px;font-size:13px}
+.hub-install-step p{font-size:12px;margin:8px 0 0}
+.hub-install-link{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:#27262d;border:1px solid #423e48;border-radius:8px;color:var(--text);padding:11px 13px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.35}
+.hub-install-link:hover{background:#3a333d}
+.hub-install-link:focus-visible{outline:2px solid #e66c87;outline-offset:3px}
+.hub-install-primary{background:#ac3b56;border-color:#c64e6b;color:white}
+.hub-install-primary:hover{background:#c64e6b}
+.hub-install-help{margin-top:19px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;background:#222127}
+.hub-install-help h3{margin-bottom:5px}
+.hub-install-help strong{color:#eab0bf}
+@media(max-width:770px){.hub-header-actions{flex:1;justify-content:flex-end}.hub-extension{font-size:12px;padding:8px 10px}.hub-header-actions .session{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:460px){.hub-header-actions{flex:0 0 100%;justify-content:space-between}.hub-extension-dialog{padding:18px}}
