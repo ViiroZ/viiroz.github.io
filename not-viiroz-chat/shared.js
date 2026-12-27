@@ -169,6 +169,12 @@ export function patternDelay(phase,index,count,speed){
  const t=phase==='random'?((index*.61803398875+.19)%1):index/Math.max(1,count);
  return -Math.round(t*speed*1000)/1000
 }
+// Cascades use spatial order only in the ordered mode. Sync and random
+// retain exactly the same phase behavior as the original animations.
+export function patternMotionDelays(profile,positions){
+ if(CASCADE_MOTIONS.includes(profile.motion)&&profile.motionPhase==='stagger')return cascadeDelays(positions,profile.speed,profile.motionReverse);
+ return positions.map((_,i)=>patternDelay(profile.motionPhase,i,positions.length,profile.speed))
+}
 // Crop metadata is non-destructive. The same geometry drives the source
 // overview, studio preview, and live cards, including animated GIF/WebP.
 // A width-relative reference height gives wide banners enough vertical
@@ -277,8 +283,8 @@ export function createCard(m,settings,profiles={},badges={},seven={},ownerId='')
   }
   if(profile.emotes.length){
     const pat=el('div','pattern');pat.style.setProperty('--p-opacity',profile.opacity/100);pat.style.setProperty('--p-size',profile.size+'px');pat.style.setProperty('--p-speed',profile.speed+'s');pat.style.setProperty('--p-angle',profile.rotation+'deg');pat.style.setProperty('--p-travel',profile.motionAmplitude+'px');pat.style.setProperty('--p-glow',profile.accentEnabled?rgba(profile.color,.85):'rgba(255,255,255,.7)');pat.dataset.motion=profile.motion;pat.dataset.effect=profile.visualEffect;pat.dataset.reverse=profile.motionReverse?'yes':'no';
-    const positions=patternPositions(profile.layout,profile.density),delays=CASCADE_MOTIONS.includes(profile.motion)?cascadeDelays(positions,profile.speed,profile.motionReverse):null;
-    positions.forEach(([x,y],i)=>{const emoji=emoteNode(profile.emotes[i%profile.emotes.length],'pattern-emote');if(emoji){const slot=el('div','pattern-slot');slot.style.left=x+'%';slot.style.top=y+'%';slot.style.setProperty('--p-delay',(delays?delays[i]:patternDelay(profile.motionPhase,i,positions.length,profile.speed))+'s');emoji.style.setProperty('--i',i);slot.append(emoji);pat.append(slot)}});card.append(pat)
+    const positions=patternPositions(profile.layout,profile.density),delays=patternMotionDelays(profile,positions);
+    positions.forEach(([x,y],i)=>{const emoji=emoteNode(profile.emotes[i%profile.emotes.length],'pattern-emote');if(emoji){const slot=el('div','pattern-slot');slot.style.left=x+'%';slot.style.top=y+'%';slot.style.setProperty('--p-delay',delays[i]+'s');emoji.style.setProperty('--i',i);slot.append(emoji);pat.append(slot)}});card.append(pat)
   }
  }
  const content=el('div','chat-content'),line=el('div','identity');for(const b of tags){const badge=badges[b.set_id+':'+b.id];if(badge){const i=el('img','chat-badge');i.src=badge;i.alt=b.set_id;i.title=b.set_id;i.onerror=()=>i.remove();line.append(i)}else if(badgeRoles[b.set_id]){const [glyph,c,desc]=badgeRoles[b.set_id];const i=el('span','fake-badge',glyph);i.style.background=c;i.title=desc;line.append(i)}}const name=el('span','chat-name',(m.name||'')+(card.dataset.messageLayout==='inline'?':':''));name.style.color=nick;line.append(name);const body=el('div','chat-text');if(m.fragments?.length){for(const f of m.fragments){if(f.type==='emote'&&f.id){const i=emoteNode({source:'twitch',id:f.id,url:twitchEmote(f.id),name:f.text});if(i)body.append(i)}else addTextWith7TV(body,f.text,seven)}}else addTextWith7TV(body,m.text,seven);content.append(line,body);card.append(content);return card}
