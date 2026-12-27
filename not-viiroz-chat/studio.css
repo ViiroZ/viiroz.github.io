@@ -22,3 +22,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .storage-usage { margin: 0 0 12px; }
 .storage-usage p { margin: 5px 0; }
 .storage-progress { display:block; width:100%; height:9px; accent-color:#cc5275; margin:4px 0 8px; }
+
+/* Bounded lists keep large moderation queues and user directories inside the panel. */
+.scroll-list{max-height:70vh;max-height:clamp(240px,calc(100dvh - 270px),840px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#78616d #24232a;padding-right:8px;scrollbar-gutter:stable}
+.scroll-list::-webkit-scrollbar{width:9px}.scroll-list::-webkit-scrollbar-track{background:#24232a;border-radius:8px}.scroll-list::-webkit-scrollbar-thumb{background:#78616d;border-radius:8px;border:2px solid #24232a}
+.user-search{display:flex;gap:8px;align-items:center}.user-search input{min-width:0;flex:1}.user-search button{flex-shrink:0}.user-list{margin-top:12px}.target-info{padding:13px 0 2px}.target-info strong{font-size:17px}
+@media(max-width:480px){.user-search{flex-wrap:wrap}.user-search input{flex-basis:100%}.scroll-list .moderation-row button{padding:6px 5px}}

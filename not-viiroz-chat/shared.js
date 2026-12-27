@@ -214,7 +214,7 @@ export function applyBackgroundCrop(image,profile={}){
  renderBackgroundCrop(image,cfg);return image
 }
 export function createCard(m,settings,profiles={},badges={},seven={},ownerId=''){
- const card=el('div','chat-card');card.dataset.id=m.id||'';card.dataset.user=m.userId||'';card.dataset.messageLayout=settings.messageLayout==='inline'?'inline':'stacked';const tags=m.badges||[];const vip=(ownerId&&String(m.userId)===String(ownerId))||tags.some(b=>['moderator','vip','broadcaster'].includes(b.set_id));const raw=settings.personal&&vip?profiles[String(m.userId)]:null;card.dataset.profileState=!settings.personal?'disabled':raw?'applied':!vip?'role':'missing';
+ const card=el('div','chat-card');card.dataset.id=m.id||'';card.dataset.user=m.userId||'';card.dataset.messageLayout=settings.messageLayout==='inline'?'inline':'stacked';const tags=m.badges||[];const vip=(ownerId&&String(m.userId)===String(ownerId))||tags.some(b=>['moderator','vip','broadcaster'].includes(b.set_id));const candidate=profiles[String(m.userId)];const raw=settings.personal&&(vip||candidate?.ownerAssigned===true)?candidate:null;card.dataset.profileState=!settings.personal?'disabled':raw?'applied':!vip?'role':'missing';
  const nick=color(settings.nickColor==='twitch'?m.color:settings.nickColor,'#e5b3c1'),base=color(settings.cardColor,DEFAULT_SETTINGS.cardColor),alpha=clamp(settings.opacity,10,100,DEFAULT_SETTINGS.opacity)/100;
  // Ordinary and uncustomized cards follow the visible nickname color, at
  // intentionally low saturation so the message remains easy to read on stream.
