@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Музыка — not_viiroz hub</title>
+<link rel="stylesheet" href="../chat.css?v=033"><link rel="stylesheet" href="../studio.css?v=033"><link rel="stylesheet" href="../hub.css?v=036">
+</head><body>
+<header><div class="brand"><div class="brandmark">V</div><div><strong>not_viiroz</strong><small>hub</small></div></div><nav class="hub-nav" aria-label="Разделы"><a href="../">Студия чата</a><a href="./" aria-current="page">Музыка</a></nav><div id="musicSession" class="session"></div></header>
+<main class="music-main">
+ <div class="music-heading"><div><h1>Музыка</h1><p>Что слушает not_viiroz</p></div><a class="spotify-brand" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Spotify"><img src="../spotify-logo.png" alt="Spotify"></a></div>
+ <div id="musicNotice" class="notice" role="status" hidden></div>
+ <div id="musicStatus" class="music-status" role="status"><span class="music-dot"></span><span id="statusText">Загрузка очереди…</span><span id="updateTime"></span></div>
+ <div class="music-layout">
+  <section class="music-card music-now"><h2>Сейчас играет</h2><div id="nowPlaying" class="music-empty">Загрузка…</div>
+   <div id="playbackPanel" class="music-playback" hidden>
+    <div id="playbackClock" hidden>
+     <div class="music-playback-summary"><span id="playbackState">Играет</span><strong id="remainingTime">Осталось —</strong></div>
+     <progress id="trackProgress" max="1" value="0" aria-label="Прогресс трека"></progress>
+     <div class="music-playback-times"><span id="elapsedTime">0:00</span><span id="totalTime">0:00</span></div>
+    </div>
+    <p id="playbackUnknown" hidden>Прогресс временно недоступен</p>
+   </div>
+  </section>
+  <section class="music-card"><div class="music-queue-heading"><h2>Далее в очереди</h2><span id="queueCount"></span></div><ol id="musicQueue" class="music-queue" hidden></ol><div id="queueEmpty" class="music-empty">Загрузка…</div></section>
+ </div>
+ <section id="musicAdmin" class="music-admin music-card" hidden><div><h2>Подключение Spotify</h2><p id="adminStatus">Только владелец канала может управлять публикацией.</p></div><div class="actions"><button id="spotifyConnect" class="primary">Подключить Spotify</button><button id="spotifyDisconnect" hidden>Отключить</button></div></section>
+</main><script type="module" src="../music.js?v=036"></script>
+</body></html>
