@@ -1,0 +1,106 @@
+:root{color-scheme:dark;--base:#111115;--panel:#1b1b20;--line:#303038;--muted:#a19da7;--pink:#d95c78;--text:#f4f0f3}*{box-sizing:border-box}body{margin:0;font:14px/1.45 'Segoe UI',Arial,sans-serif;background:var(--base);color:var(--text)}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #e66c87;outline-offset:3px}.chat-root{--font:21px;--family:'Segoe UI';--opacity:.72;--radius:12px;--gap:8px;--pad:10px;--badge:19px;--emote:29px;--nickWeight:700;--text:#f6f3f5;--anim:260ms;--width:100%;--height:100%;position:relative;width:100%;height:100%;display:flex;align-items:flex-end;justify-content:flex-end;overflow:hidden;font-family:var(--family),sans-serif;font-size:var(--font);line-height:1.28}.chat-list{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--gap);width:var(--width);max-height:var(--height);overflow:hidden;padding:4px;box-sizing:border-box;flex-shrink:0}.chat-card{position:relative;flex:0 0 auto;overflow:hidden;border-radius:var(--radius);background:rgba(12,12,15,var(--opacity));box-shadow:inset 0 1px 0 #ffffff17,0 2px 6px #0003;padding:var(--pad) calc(var(--pad)*1.25);color:var(--text);text-shadow:0 1px 3px #0009}.chat-card.personalized{background:linear-gradient(105deg,color-mix(in srgb,var(--accent,#d65b81) 23%,rgba(15,13,16,var(--opacity))),rgba(13,13,16,var(--opacity)) 88%);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent,#d65b81) 55%,transparent),0 2px 6px #0003}.chat-content{position:relative;z-index:1}.identity{display:flex;align-items:center;gap:5px;margin-bottom:3px;white-space:nowrap;line-height:1.12}.chat-name{font-weight:var(--nickWeight);font-size:.92em;overflow:hidden;text-overflow:ellipsis}.chat-badge,.fake-badge{width:var(--badge);height:var(--badge);object-fit:contain;display:inline-flex;flex-shrink:0}.fake-badge{align-items:center;justify-content:center;border-radius:3px;color:white;font:700 calc(var(--badge)*.65)/1 Arial;text-shadow:none}.chat-text{word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.28}.emote{height:var(--emote);max-width:calc(var(--emote)*2.5);object-fit:contain;vertical-align:middle;display:inline-block}.pattern{position:absolute;inset:-10px;display:grid;grid-template-columns:repeat(var(--p-density),minmax(0,1fr));grid-auto-rows:calc(var(--p-size)*1.2);align-items:center;justify-items:center;opacity:var(--p-opacity);pointer-events:none;overflow:hidden;transform:rotate(-13deg);font-size:var(--p-size);z-index:0}.pattern-emote{max-width:calc(var(--p-size)*1.5);height:var(--p-size);object-fit:contain;line-height:1;animation:pfloat var(--p-speed) ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.38s)}.pattern[data-motion=drift] .pattern-emote{animation-name:pdrift}.pattern[data-motion=pulse] .pattern-emote{animation-name:ppulse}.pattern[data-motion=none] .pattern-emote{animation:none}.chat-root[data-animation=slide] .chat-card.new{animation:appear var(--anim) ease-out}.chat-root[data-animation=fade] .chat-card.new{animation:fade var(--anim) ease-out}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pfloat{from{transform:translateY(-4px) rotate(-8deg) scale(.93)}to{transform:translateY(4px) rotate(9deg) scale(1.08)}}@keyframes pdrift{from{transform:translateX(-10px)}to{transform:translateX(10px)}}@keyframes ppulse{from{transform:scale(.75)}to{transform:scale(1.12)}}.overlay-body{background:transparent!important;overflow:hidden;width:100vw;height:100vh}.overlay-body .chat-root{height:100vh;width:100vw}.overlay-info{position:fixed;top:8px;left:8px;background:#1a1720;padding:7px 10px;border-radius:7px;color:#ddd;font-size:12px;z-index:99}
+
+/* Card backgrounds and message flow — v0.2 */
+.chat-root{--exit:650ms;--cardColor:rgba(12,12,15,.72);align-items:flex-start}
+.chat-list{justify-content:flex-start;gap:0;min-height:0}
+.chat-root[data-direction=up]{align-items:flex-end}
+.chat-root[data-direction=up] .chat-list{justify-content:flex-end}
+.chat-card{background:var(--cardColor);margin-bottom:var(--gap);box-shadow:inset 0 1px 0 #ffffff17,0 2px 6px #0003}
+.chat-card.personalized{box-shadow:inset 0 1px 0 var(--accent-line,#d65b8188),0 2px 6px #0003}
+.card-bg,.card-shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.card-shade{background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,.12))}
+.pattern{inset:0;display:block;transform:none;overflow:hidden}
+.pattern-slot{position:absolute;transform:translate(-50%,-50%) rotate(var(--p-angle));display:flex;align-items:center;justify-content:center;line-height:1}
+.pattern-emote{max-width:calc(var(--p-size)*1.5);max-height:var(--p-size)}
+.chat-root[data-direction=down][data-animation=slide] .chat-card.new{animation:appearDown var(--anim) ease-out}
+@keyframes appearDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+.chat-card.leaving{animation:none!important;pointer-events:none;min-height:0;transition:opacity var(--exit) ease,max-height var(--exit) ease,padding var(--exit) ease,margin var(--exit) ease;opacity:0;max-height:0!important;padding-top:0;padding-bottom:0;margin-bottom:0}
+
+/* OBS media diagnostics and readable failed inline emotes. */
+.overlay-info{white-space:pre-wrap;max-width:calc(100vw - 16px);line-height:1.45;font:12px/1.45 Arial,sans-serif}
+.emote-fallback{display:inline;white-space:pre-wrap}
+.card-bg,.card-shade,.pattern{isolation:isolate}
+
+/* Never flash a broken-image icon or its alt text during initial CDN fetch. */
+img[data-asset-state="loading"]{visibility:hidden!important}
+.chat-text img.emote[data-asset-state="loading"]{width:var(--emote);height:var(--emote)}
+
+/* Independent pattern motion and visual treatments. The outer slot owns
+   the position/tilt and filter; the inner emote owns the movement. */
+.pattern{--p-travel:8px;--p-glow:#ffffffaa}
+.pattern-slot{transform-origin:center;filter:none}
+.pattern-emote{animation-delay:var(--p-delay,0s);transform-origin:center;animation-duration:var(--p-speed);animation-iteration-count:infinite}
+.pattern[data-motion=float] .pattern-emote{animation-name:pfloat2}
+.pattern[data-motion=drift] .pattern-emote{animation-name:pdrift2}
+.pattern[data-motion=pulse] .pattern-emote{animation-name:ppulse}
+.pattern[data-motion=bounce] .pattern-emote{animation-name:pbounce;animation-timing-function:ease-in-out}
+.pattern[data-motion=wave] .pattern-emote{animation-name:pwave;animation-timing-function:ease-in-out}
+.pattern[data-motion=spin] .pattern-emote{animation-name:pspin;animation-timing-function:linear;animation-direction:normal}
+.pattern[data-motion=swing] .pattern-emote{animation-name:pswing}
+.pattern[data-motion=orbit] .pattern-emote{animation-name:porbit;animation-timing-function:linear;animation-direction:normal}
+.pattern[data-motion=twinkle] .pattern-emote{animation-name:ptwinkle}
+.pattern[data-motion=flip] .pattern-emote{animation-name:pflip;animation-direction:normal;animation-timing-function:ease-in-out}
+.pattern[data-motion=shake] .pattern-emote{animation-name:pshake;animation-direction:normal}
+.pattern[data-motion=rain] .pattern-emote{animation-name:prain;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=rise] .pattern-emote{animation-name:prise;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=roll] .pattern-emote{animation-name:proll;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=zoom] .pattern-emote{animation-name:pzoom}
+.pattern[data-motion=none] .pattern-emote{animation:none}
+.pattern[data-reverse=yes] .pattern-emote{animation-direction:alternate-reverse}
+.pattern[data-reverse=yes][data-motion=spin] .pattern-emote,.pattern[data-reverse=yes][data-motion=orbit] .pattern-emote,.pattern[data-reverse=yes][data-motion=flip] .pattern-emote,.pattern[data-reverse=yes][data-motion=shake] .pattern-emote,.pattern[data-reverse=yes][data-motion=rain] .pattern-emote,.pattern[data-reverse=yes][data-motion=rise] .pattern-emote,.pattern[data-reverse=yes][data-motion=roll] .pattern-emote{animation-direction:reverse}
+.pattern[data-effect=glow] .pattern-slot{filter:drop-shadow(0 0 3px var(--p-glow))}
+.pattern[data-effect=neon] .pattern-slot{filter:drop-shadow(0 0 2px var(--p-glow)) drop-shadow(0 0 6px var(--p-glow)) saturate(1.2)}
+.pattern[data-effect=shadow] .pattern-slot{filter:drop-shadow(2px 3px 2px #000b)}
+.pattern[data-effect=mono] .pattern-slot{filter:grayscale(1)}
+.pattern[data-effect=sepia] .pattern-slot{filter:sepia(.9)}
+.pattern[data-effect=saturated] .pattern-slot{filter:saturate(1.65) brightness(1.12)}
+.pattern[data-effect=rainbow] .pattern-slot{animation:phue var(--p-speed) linear infinite;animation-delay:var(--p-delay,0s)}
+@keyframes pfloat2{from{transform:translateY(calc(var(--p-travel)*-.5)) rotate(-8deg) scale(.93)}to{transform:translateY(calc(var(--p-travel)*.5)) rotate(9deg) scale(1.08)}}
+@keyframes pdrift2{from{transform:translateX(calc(var(--p-travel)*-1))}to{transform:translateX(var(--p-travel))}}
+@keyframes pbounce{0%,100%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(calc(var(--p-travel)*-1)) scale(.98,1.04)}}
+@keyframes pwave{0%{transform:translateY(calc(var(--p-travel)*-1))}50%{transform:translateY(0) rotate(5deg)}100%{transform:translateY(var(--p-travel))}}
+@keyframes pspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes pswing{from{transform:rotate(-25deg)}to{transform:rotate(25deg)}}
+@keyframes porbit{0%,100%{transform:translate(var(--p-travel),0)}25%{transform:translate(0,var(--p-travel))}50%{transform:translate(calc(var(--p-travel)*-1),0)}75%{transform:translate(0,calc(var(--p-travel)*-1))}}
+@keyframes ptwinkle{0%{opacity:.42;transform:scale(.94)}100%{opacity:1;transform:scale(1.06)}}
+@keyframes pflip{0%,100%{transform:perspective(130px) rotateY(0)}50%{transform:perspective(130px) rotateY(180deg)}}
+@keyframes pshake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(calc(var(--p-travel)*-.45)) rotate(-9deg)}75%{transform:translateX(calc(var(--p-travel)*.45)) rotate(9deg)}}
+@keyframes prain{0%{transform:translateY(calc(var(--p-travel)*-1));opacity:0}20%,80%{opacity:1}100%{transform:translateY(var(--p-travel));opacity:0}}
+@keyframes prise{0%{transform:translateY(var(--p-travel));opacity:0}20%,80%{opacity:1}100%{transform:translateY(calc(var(--p-travel)*-1));opacity:0}}
+@keyframes proll{0%{transform:translateX(calc(var(--p-travel)*-1)) rotate(-180deg);opacity:0}20%,80%{opacity:1}100%{transform:translateX(var(--p-travel)) rotate(180deg);opacity:0}}
+@keyframes pzoom{from{transform:scale(.62);opacity:.65}to{transform:scale(1.35);opacity:1}}
+@keyframes phue{from{filter:hue-rotate(0deg) saturate(1.2)}to{filter:hue-rotate(360deg) saturate(1.2)}}
+
+/* Compact first line: badges, nickname and message share a line.
+   Wrapped text uses the full card width instead of a narrow text column. */
+.chat-card[data-message-layout="inline"] .identity {
+  display:inline-flex;
+  vertical-align:baseline;
+  gap:4px;
+  max-width:calc(100% - .32em);
+  margin:0 .32em 0 0;
+  line-height:1.28;
+}
+.chat-card[data-message-layout="inline"] .chat-name {
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.chat-card[data-message-layout="inline"] .chat-text {
+  display:inline;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;
+}
+
+
+/* Each separate card shows its own slice of the same logical background.
+   The card itself remains the clip, including its radius and the gap. */
+.background-continuation{position:absolute;top:var(--series-top,0px);left:0;right:0;height:var(--series-height,100%);overflow:hidden;pointer-events:none;z-index:0}
+
+/* Sequential cascades: start order is calculated from slot X coordinates.
+   The reverse toggle changes the order, rather than reversing time. */
+.pattern[data-motion=cascadeDown] .pattern-emote{animation-name:pcascadeDown;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeUp] .pattern-emote{animation-name:pcascadeUp;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeDiagonalDown] .pattern-emote{animation-name:pcascadeDiagonalDown;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-motion=cascadeDiagonalUp] .pattern-emote{animation-name:pcascadeDiagonalUp;animation-direction:normal;animation-timing-function:linear}
+.pattern[data-reverse=yes][data-motion=cascadeDown] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeUp] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeDiagonalDown] .pattern-emote,.pattern[data-reverse=yes][data-motion=cascadeDiagonalUp] .pattern-emote{animation-direction:normal}
+@keyframes pcascadeDown{0%{transform:translateY(calc(var(--p-travel)*-2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translateY(calc(var(--p-travel)*2));opacity:0}}
+@keyframes pcascadeUp{0%{transform:translateY(calc(var(--p-travel)*2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translateY(calc(var(--p-travel)*-2));opacity:0}}
+@keyframes pcascadeDiagonalDown{0%{transform:translate(calc(var(--p-travel)*1.6),calc(var(--p-travel)*-2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translate(calc(var(--p-travel)*-1.6),calc(var(--p-travel)*2));opacity:0}}
+@keyframes pcascadeDiagonalUp{0%{transform:translate(calc(var(--p-travel)*1.6),calc(var(--p-travel)*2));opacity:0}9%{opacity:1}38%{opacity:1}55%,100%{transform:translate(calc(var(--p-travel)*-1.6),calc(var(--p-travel)*-2));opacity:0}}
