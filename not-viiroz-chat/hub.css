@@ -3,12 +3,12 @@
 .hub-nav a{color:#b9b2be;font-size:13px;font-weight:600;white-space:nowrap;padding:8px 14px;border:1px solid transparent;text-decoration:none;border-radius:7px;transition:background .15s,color .15s}
 .hub-nav a:hover{color:#f4f0f3;background:#302c34}
 .hub-nav a[aria-current=page]{color:#fff;background:#ac3b56;border-color:#c64e6b}
-.hub-nav a:focus-visible,.music-track:focus-visible,.spotify-brand:focus-visible{outline:2px solid #e66c87;outline-offset:3px}
+.hub-nav a:focus-visible,.music-track:focus-visible,.youtube-brand:focus-visible{outline:2px solid #e66c87;outline-offset:3px}
 .music-main{max-width:1160px;margin:0 auto;padding:32px 28px 56px}
 .music-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}
 .music-heading h1{font-size:30px}
-.spotify-brand{display:flex;align-items:center;flex-shrink:0}
-.spotify-brand img{display:block;width:105px;height:auto;object-fit:contain}
+.youtube-brand{display:flex;align-items:center;flex-shrink:0}
+.youtube-brand{font-weight:750;color:#ff6b73;text-decoration:none;letter-spacing:-.3px}.music-admin #pairing{width:100%;margin-top:12px}.music-admin #pairingKey{min-width:0;flex:1;font-family:monospace;width:100%}
 .music-status{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:14px;color:var(--muted);font-size:12px}
 .music-dot{width:7px;height:7px;background:#78717d;border-radius:50%;flex:none}
 .music-status[data-state=ok] .music-dot{background:#5fc78a}
@@ -39,21 +39,21 @@
 .music-duration,.music-index{color:#a19da7;font-size:12px;font-variant-numeric:tabular-nums}
 .music-index{text-align:center}
 .music-empty{padding:30px 6px;color:#a19da7;text-align:center;min-height:110px;display:grid;place-items:center}
-.music-admin{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.music-admin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
 .music-admin p{margin-top:5px}
 .music-main [hidden]{display:none!important}
 @media(max-width:770px){header{flex-wrap:wrap;padding:12px 16px}.hub-nav{order:3;flex:0 0 100%;justify-content:center}.hub-nav a{flex:1;text-align:center}.music-main{padding:22px 14px 40px}.music-layout{grid-template-columns:1fr;gap:14px}.music-now{position:static}.music-now .music-track{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:12px}.music-now .music-cover{width:100px;grid-row:span 2}.music-now .music-track-name{font-size:18px}.music-now .music-duration{grid-column:2}.music-card{padding:15px}.music-admin{flex-wrap:wrap}.music-queue .music-track{grid-template-columns:18px 44px minmax(0,1fr) auto;gap:8px}}
 
-/* Read-only playback timer, styled consistently with Spotify metadata. */
+/* Read-only playback timer, styled consistently with YouTube Music metadata. */
 .music-playback{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
 .music-playback-summary,.music-playback-times{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .music-playback-summary{font-size:12px;color:var(--muted);margin-bottom:10px}
 .music-playback-summary strong{font-size:13px;font-weight:600;color:var(--text);text-align:right}
 .music-playback-times{font-size:12px;color:var(--muted);margin-top:7px}
-#trackProgress{display:block;width:100%;height:6px;border:0;border-radius:20px;overflow:hidden;appearance:none;background:#38363e;color:#1ed760}
+#trackProgress{display:block;width:100%;height:6px;border:0;border-radius:20px;overflow:hidden;appearance:none;background:#38363e;color:#ff4e60}
 #trackProgress::-webkit-progress-bar{background:#38363e;border-radius:20px}
-#trackProgress::-webkit-progress-value{background:#1ed760;border-radius:20px;transition:width .25s linear}
-#trackProgress::-moz-progress-bar{background:#1ed760;border-radius:20px}
+#trackProgress::-webkit-progress-value{background:#ff4e60;border-radius:20px;transition:width .25s linear}
+#trackProgress::-moz-progress-bar{background:#ff4e60;border-radius:20px}
 #playbackClock[data-playing=false] #trackProgress::-webkit-progress-value{background:#a19da7}
 #playbackClock[data-playing=false] #trackProgress::-moz-progress-bar{background:#a19da7}
 #playbackUnknown{font-size:12px}

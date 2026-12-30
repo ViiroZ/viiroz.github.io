@@ -1,18 +1,18 @@
 import {api,apiBase,token} from './client.js?v=033';
 import {clockAnchor,readClock,clockText} from './music-clock.js?v=036';
 const $=s=>document.querySelector(s),el=(tag,cls='',text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
-const statusText={ok:'Очередь обновляется автоматически',loading:'Загрузка очереди…',stale:'Последнее доступное обновление',not_connected:'Spotify пока не подключён',reconnect:'Spotify нужно подключить заново',restricted:'Доступ к очереди Spotify ограничен',unavailable:'Spotify временно недоступен'};
+const statusText={ok:'Очередь обновляется автоматически',loading:'Загрузка очереди…',stale:'Последнее доступное обновление',not_connected:'Metrolist пока не подключён',offline:'Metrolist не передаёт данные',unavailable:'Музыка временно недоступна'};
 let timer=null,busy=false,lastTrackKey=null,lastQueueKey=null,admin=false,generation=0;
 let anchor=null,lastSnapshot=null,lastSnapshotAt=0,pollAfter=8000;
 function duration(ms){if(!Number.isFinite(ms)||ms<0)return '';const sec=Math.round(ms/1000);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function trackLink(x){
- try{const u=new URL(x?.url);return u.origin==='https://open.spotify.com'&&/^\/(track|episode)\/[a-zA-Z0-9]+$/.test(u.pathname)?u.href:null}catch{return null}
+ try{const u=new URL(x?.url);return u.origin==='https://music.youtube.com'&&u.pathname==='/watch'&&/^[\w-]{11}$/.test(u.searchParams.get('v')||'')?u.href:null}catch{return null}
 }
 function artwork(x){
  const cover=el('div','music-cover'),fallback=el('span','','♪');fallback.setAttribute('aria-hidden','true');cover.append(fallback);
  try{
   const u=new URL(x.cover);
-  if(u.protocol!=='https:'||u.port||u.username||u.password||!(/(^|\.)scdn\.co$|(^|\.)spotifycdn\.com$/i.test(u.hostname)))return cover;
+  if(u.protocol!=='https:'||u.port||u.username||u.password||u.hostname!=='i.ytimg.com')return cover;
   const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onload=()=>fallback.remove();img.onerror=()=>img.remove();img.src=u.href;cover.append(img)
  }catch{}
  return cover
@@ -61,12 +61,12 @@ function render(data){
   const now=$('#nowPlaying');now.className=playing?'':'music-empty';
   now.replaceChildren(playing||document.createTextNode(live?'Нет текущего трека':statusText[state]||statusText.unavailable))
  }
- const queueKey=JSON.stringify([data?.queue||[],live?'live':state]);
+ const queueKey=JSON.stringify([data?.queue||[],data?.queueKnown,live?'live':state]);
  if(lastQueueKey!==queueKey){
   lastQueueKey=queueKey;
   const list=$('#musicQueue'),rows=(data?.queue||[]).slice(0,10).map((x,i)=>track(x,i)).filter(Boolean).map(a=>{const li=el('li');li.append(a);return li});
   list.replaceChildren(...rows);list.hidden=!rows.length;
-  $('#queueEmpty').hidden=!!rows.length;$('#queueEmpty').textContent=live?'Очередь пуста':statusText[state]||statusText.unavailable;
+  $('#queueEmpty').hidden=!!rows.length;$('#queueEmpty').textContent=live?(data?.queueKnown===false?'Ожидаем данные очереди':'Очередь пуста'):statusText[state]||statusText.unavailable;
   $('#queueCount').textContent=rows.length?rows.length+' / 10':'';
  }
  updatePlayback(data)
@@ -90,12 +90,12 @@ async function load(){
    // Old/temporary snapshots are never presented as live progress.
    if(data.status==='ok'){lastSnapshot=data;lastSnapshotAt=performance.now()}
    else if(data.status!=='loading'&&data.status!=='stale'){lastSnapshot=null}
-   if(!(data.status==='loading'&&lastSnapshot&&performance.now()-lastSnapshotAt<90000))render(data)
+   if(!(data.status==='loading'&&lastSnapshot&&performance.now()-lastSnapshotAt<45000))render(data)
   }
  }catch{
   pollAfter=15000;
   if(requestGeneration===generation){
-   const keep=lastSnapshot&&performance.now()-lastSnapshotAt<90000;
+   const keep=lastSnapshot&&performance.now()-lastSnapshotAt<45000;
    render(keep?{...lastSnapshot,status:'stale'}:{status:'unavailable'})
   }
  }finally{
@@ -112,31 +112,27 @@ async function adminPanel(){
   admin=true;
   const s=await api('/api/admin/music');
   $('#musicAdmin').hidden=false;
-  $('#spotifyConnect').hidden=false;
-  $('#spotifyConnect').textContent=s.connected?'Переподключить Spotify':'Подключить Spotify';
-  $('#spotifyConnect').disabled=!s.configured;
-  $('#spotifyDisconnect').hidden=!s.connected;
-  $('#adminStatus').textContent=!s.configured?'Добавь SPOTIFY_CLIENT_ID и SPOTIFY_CLIENT_SECRET в Cloudflare.':s.connected?'Очередь публична. Отключение остановит публикацию.':'Подключи свой Spotify, чтобы все зрители могли видеть очередь.';
+  $('#metroConnect').textContent=s.connected?'Создать новый ключ':'Создать ключ Metrolist';
+  $('#metroDisconnect').hidden=!s.connected;
+  $('#adminStatus').textContent=s.connected?(s.live?'Metrolist передаёт данные.':'Ключ создан. Ожидаем данные от локального моста.'):'Создай ключ для Metrolist for Twitch. Текущий трек и очередь будут видны всем посетителям.';
  }catch{}
 }
-$('#spotifyConnect').onclick=async()=>{
- if(!admin||!confirm('Показывать текущий трек и следующие 10 треков твоего Spotify всем посетителям сайта?'))return;
- const b=$('#spotifyConnect');b.disabled=true;
+$('#metroConnect').onclick=async()=>{
+ if(!admin||!confirm('Создать новый ключ публикации? Предыдущий ключ перестанет работать. Музыка будет видна всем посетителям.'))return;
+ const b=$('#metroConnect');b.disabled=true;
  try{
-  const {url}=await api('/api/admin/music/connect',{method:'POST'});
-  const target=new URL(url),expected=new URL(apiBase);
-  if(target.origin!==expected.origin||target.pathname!=='/spotify/start')throw Error('Неверная ссылка авторизации');
-  location.assign(target.href)
- }catch(e){b.disabled=false;notice(e.message)}
+  const {token:key}=await api('/api/admin/music/connect',{method:'POST'});
+  $('#pairingKey').value=key;$('#pairing').hidden=false;
+  generation++;lastSnapshot=null;render({status:'offline'});await adminPanel();
+ }catch(e){notice(e.message)}finally{b.disabled=false}
 };
-$('#spotifyDisconnect').onclick=async()=>{
- if(!admin||!confirm('Отключить Spotify и скрыть очередь для всех зрителей?'))return;
- const b=$('#spotifyDisconnect');b.disabled=true;
- try{await api('/api/admin/music/disconnect',{method:'POST'});generation++;lastSnapshot=null;render({status:'not_connected'});notice('Spotify отключён.',true);await adminPanel()}
+$('#copyPairing').onclick=async()=>{try{await navigator.clipboard.writeText($('#pairingKey').value);notice('Ключ скопирован.',true)}catch{$('#pairingKey').select()}};
+$('#metroDisconnect').onclick=async()=>{
+ if(!admin||!confirm('Отключить публикацию и скрыть музыку для всех посетителей?'))return;
+ const b=$('#metroDisconnect');b.disabled=true;
+ try{await api('/api/admin/music/disconnect',{method:'POST'});$('#pairingKey').value='';$('#pairing').hidden=true;generation++;lastSnapshot=null;render({status:'not_connected'});notice('Публикация отключена.',true);await adminPanel()}
  catch(e){notice(e.message)}finally{b.disabled=false}
 };
-const result=new URLSearchParams(location.hash.slice(1)).get('spotify');
-if(result){history.replaceState(null,'',location.pathname+location.search);const messages={connected:'Spotify подключён. Очередь доступна зрителям.',cancelled:'Авторизация отменена.',expired:'Авторизация истекла. Попробуй ещё раз.',error:'Не удалось подключить Spotify. Проверь Client ID, Client Secret, Redirect URI и доступ приложения.'};if(messages[result])notice(messages[result],result==='connected')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else{tick();load()}});
 setInterval(tick,250);
 load();adminPanel();
