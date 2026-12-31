@@ -1,0 +1,188 @@
+/* not_viiroz — channel identity. Only the two Hub pages load this stylesheet.
+   The overlay and the Twitch userscript never load it. */
+.hub-site {
+  --base: #100e0e;
+  --panel: #1a1718;
+  --line: #453337;
+  --muted: #b6a8a4;
+  --text: #f2e7d8;
+  --pink: #e25157;
+  --channel-red: #b62d39;
+  --channel-light: #eeece0;
+  --channel-border: #54373b;
+  min-height: 100vh;
+  background-color: var(--base);
+  background-image: radial-gradient(ellipse at 100% 0%, #621b252b 0, transparent 53%),
+    radial-gradient(ellipse at 0% 40%, #4f171c25 0, transparent 46%),
+    radial-gradient(circle, #ecbb9d0b .75px, transparent .9px);
+  background-size: auto, auto, 7px 7px;
+  accent-color: #e25157;
+}
+.hub-site > header {
+  position: relative; z-index: 8; min-height: 77px;
+  padding: 14px max(24px,calc((100vw - 1390px)/2 + 28px));
+  border-bottom: 1px solid #6b3339;
+  background: #171315;
+  box-shadow: 0 5px 25px #0005;
+  gap: 20px;
+}
+.hub-site > header::after {
+  content: ""; position: absolute; bottom: -1px; left: 0; width: min(28%,420px); height: 2px;
+  background: linear-gradient(90deg,#dc4048,#8b2637,transparent); pointer-events: none;
+}
+.hub-site .brand{gap:12px;flex-shrink:0}
+.hub-site .brandmark{
+  width:45px;height:45px;padding:0;overflow:hidden;
+  border:1px solid #b56161;border-radius:4px;background:#231317;
+  box-shadow:3px 3px 0 #69242c;
+}
+.hub-site .brandmark img{display:block;width:100%;height:100%;object-fit:cover}
+.hub-site .brand strong{font-size:20px;letter-spacing:-.7px;font-weight:850;font-style:italic;line-height:1.04;color:var(--channel-light)}
+.hub-site .brand small{display:block;text-transform:uppercase;letter-spacing:2.1px;font-weight:700;font-size:10px;color:#d89087;margin-top:4px}
+.hub-site .hub-nav{background:#100e10;border:1px solid #493036;border-radius:5px;padding:4px;gap:4px}
+.hub-site .hub-nav a{border-radius:3px;color:#d4c4bf;font-weight:700;padding:9px 17px}
+.hub-site .hub-nav a:hover{background:#352326;color:var(--channel-light)}
+.hub-site .hub-nav a[aria-current=page]{background:#a92935;border-color:#cf4a4b;color:#fff4e8;box-shadow:inset 0 1px 0 #ed8b7b44,0 2px 6px #0005}
+.hub-site .hub-extension{border-color:#614247;background:#231a1c;color:#f0d7c8;border-radius:4px;padding:9px 12px}
+.hub-site .hub-extension:hover{background:#44252a;border-color:#a94a4f}
+.hub-site .session,.hub-site .role{color:#e1c0b4}
+.hub-site > main{padding-top:30px}
+.hub-site .topbar{padding:18px 21px;margin-bottom:20px;border:1px solid var(--channel-border);border-left:4px solid #c33b43;
+  border-radius:4px;background:linear-gradient(115deg,#23191c,#1b1718 60%,#321b20);box-shadow:4px 4px 0 #08060766}
+.hub-site h1{color:var(--channel-light);font-weight:850;letter-spacing:-.95px;line-height:1.13}
+.hub-site .topbar h1{font-size:clamp(25px,3vw,34px)}
+.hub-site .topbar p{color:#c5b0a7}
+.hub-site .preview-panel,.hub-site .control-panel,.hub-site .music-card,.hub-site .login {
+  background:linear-gradient(150deg,#1d191b,#181517 72%);border:1px solid var(--channel-border);
+  border-radius:5px;box-shadow:4px 4px 0 #090708aa,0 15px 40px #0002;
+}
+.hub-site .panelhead h2,.hub-site .music-card h2{
+  display:inline-block;max-width:100%;
+  color:#181314;background:var(--channel-light);font-size:15px;font-weight:850;
+  border-left:5px solid #c43a43;padding:7px 13px 7px 10px;
+  border-radius:1px;box-shadow:3px 3px 0 #7b353b;line-height:1.2;
+}
+.hub-site .panelhead p{margin-top:8px}
+.hub-site .preview:not(.scene) {
+  border-radius:3px;border-color:#523d40;
+  background:radial-gradient(ellipse at 80% 8%,#692e3542,transparent 58%),
+    radial-gradient(circle,#fff2 0.6px,transparent 0.85px) 0 0/8px 8px,
+    linear-gradient(145deg,#241a1e,#121013 65%);
+}
+.hub-site button,.hub-site .hub-install-link{border-radius:4px;border-color:#574044;background:#271e21}
+.hub-site button:hover,.hub-site .hub-install-link:hover{background:#3d282c;border-color:#a44c50}
+.hub-site button.primary,.hub-site .tabs button.active,.hub-site .source-bar button.active,.hub-site .hub-install-primary{
+  color:#fff6e8;background:linear-gradient(135deg,#bd3641,#932731);border-color:#d15656;box-shadow:inset 0 1px 0 #f4a19a26;
+}
+.hub-site button.primary:hover,.hub-site .tabs button.active:hover,.hub-site .hub-install-primary:hover{background:#ce434b}
+.hub-site button:focus-visible,.hub-site a:focus-visible,.hub-site input:focus-visible,.hub-site select:focus-visible{outline-color:#f6af88}
+.hub-site .ghost{background:#1b1618}
+.hub-site .group,.hub-site .live-panel,.hub-site .moderation-row{border-color:#473338}
+.hub-site .group h3,.hub-site .control-title h2,.hub-site .live-panel h3{color:#f3dec9}
+.hub-site .control label,.hub-site .control-check label{color:#e4d7cc}
+.hub-site .readout{color:#f2a59a}
+.hub-site .control input[type=range],.hub-site .control-check input,.hub-site .storage-progress{accent-color:#e25157}
+.hub-site .control input[type=text],.hub-site .control input[type=search],.hub-site select,.hub-site #pairingKey{
+  background:#100e10;border:1px solid #604044;border-radius:4px;color:#f3e7d9;padding:10px
+}
+.hub-site .savebar{border-color:#704148;border-radius:4px;background:#24191c;box-shadow:0 6px 15px #0007}
+.hub-site .catalog,.hub-site .scroll-list{scrollbar-color:#915357 #20171a}
+.hub-site .emote-tile,.hub-site .empty,.hub-site .crop-editor,.hub-site .hub-install-help{background:#171315;border-color:#4c3538;border-radius:4px}
+.hub-site .emote-tile.selected{background:#43232b;border-color:#db585b}
+.hub-site .upload{background:#24191d;border-color:#8b5055;border-radius:4px;color:#eed1c4}
+.hub-site .crop-selection{border-color:#fb9a83}
+.hub-site .hub-extension-dialog{background:#1d171a;border:1px solid #7d484d;border-radius:5px}
+.hub-site .hub-extension-dialog h2{color:#f2e0cc}
+.hub-site .hub-install-help strong{color:#ffb6a1}
+.hub-site .notice:not(.ok){background:#3c1f24;border-color:#955057;color:#f5d4cb}
+
+/* A comic-cover-style welcome area using the channel's existing artwork. */
+.hub-site .login {
+  max-width:1100px;min-height:365px;margin:55px auto;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(28px,5vw,65px);
+  isolation:isolate;border-color:#845159;
+}
+.hub-site .login[hidden],.hub-site [hidden]{display:none!important}
+.hub-site .login::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#171215 0%,#171215 38%,#171215ef 49%,#17121555 73%,#09070b22),
+    url("channel-avatar.png") right 42% / auto 150% no-repeat;
+}
+.hub-site .login::after{
+  content:"";position:absolute;inset:9px;z-index:-1;pointer-events:none;border:1px solid #93726555;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 55%,#000);
+  mask-image:linear-gradient(90deg,#000 0%,transparent 55%,#000);
+}
+.hub-site .login h1{font-size:clamp(34px,4.2vw,53px);max-width:65%;text-wrap:balance}
+.hub-site .login p{max-width:490px;width:63%;font-size:15px;color:#dbcbc1;line-height:1.65;margin:16px 0 25px}
+.hub-site .login .actions{max-width:65%;gap:10px}
+.hub-site .login .actions button{min-height:44px}
+
+/* Music: same visual language, no change to polling or playback. */
+.hub-site .music-main{max-width:1230px;padding-top:30px}
+.hub-site .music-heading{position:relative;isolation:isolate;overflow:hidden;min-height:156px;
+  align-items:flex-end;padding:26px 28px;border:1px solid #845159;border-left:4px solid #c33b43;border-radius:4px;
+  background:#23191c;box-shadow:4px 4px 0 #090708aa;margin-bottom:17px}
+.hub-site .music-heading::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,#1b1519 0%,#1b1519 42%,#1b1519f2 54%,#1b15196b 78%,#1b15191a),
+    url("channel-avatar.png") right 34% / auto 235% no-repeat}
+.hub-site .music-heading h1{font-size:clamp(35px,4.7vw,52px);margin-bottom:5px}
+.hub-site .music-heading p{color:#d8bdb0;font-size:14px}
+.hub-site .youtube-brand{font-size:12px;font-weight:700;color:#fff1e0;border:1px solid #c96969;background:#29191ee8;padding:8px 12px;border-radius:3px;white-space:nowrap}
+.hub-site .youtube-brand:hover{background:#7d2934}
+.hub-site .music-status{padding:0 4px;color:#d6bdb0}
+.hub-site .music-card{padding:22px}
+.hub-site .music-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px}
+.hub-site .music-now h2{margin-bottom:24px}
+.hub-site .music-now .music-cover{width:min(100%,320px);border:1px solid #654047;border-radius:4px;box-shadow:5px 5px 0 #0b0809}
+.hub-site .music-track-name{color:#f4e3d2}
+.hub-site .music-track-artist,.hub-site .music-duration,.hub-site .music-index{color:#bdaaa0}
+.hub-site .music-cover{background:#21191c;border-radius:3px}
+.hub-site .music-queue li+li{border-color:#3e2d31}
+.hub-site .music-queue .music-track{border-radius:3px;padding:11px 6px}
+.hub-site .music-track:hover{background:#342125}
+.hub-site .music-playback{border-color:#50373b}
+.hub-site #trackProgress{height:7px;background:#38292e}
+.hub-site #trackProgress::-webkit-progress-bar{background:#38292e}
+.hub-site #trackProgress::-webkit-progress-value{background:linear-gradient(90deg,#9f2b38,#f76561)}
+.hub-site #trackProgress::-moz-progress-bar{background:linear-gradient(90deg,#9f2b38,#f76561)}
+.hub-site #playbackClock[data-playing=false] #trackProgress::-webkit-progress-value{background:#a79c94}
+.hub-site #playbackClock[data-playing=false] #trackProgress::-moz-progress-bar{background:#a79c94}
+.hub-site .music-admin h2{font-size:14px}
+.hub-site .music-admin #pairing{border-top:1px solid #4d3539;padding-top:14px}
+.hub-site .music-admin #pairing label{display:block;color:#dcc1b2;margin-bottom:7px;font-size:12px}
+@media(max-width:850px){
+  .hub-site > header{padding:13px 16px;flex-wrap:wrap;gap:12px}
+  .hub-site .hub-nav{order:3;flex:0 0 100%;justify-content:center}
+  .hub-site .hub-nav a{flex:1;text-align:center;padding:9px 10px}
+  .hub-site > main,.hub-site .music-main{padding:20px 14px 40px}
+  .hub-site .topbar{padding:14px}
+  .hub-site .music-layout{grid-template-columns:1fr;gap:14px}
+  .hub-site .music-card{padding:16px}
+  .hub-site .music-now{position:static}
+  .hub-site .music-now .music-cover{width:100px}
+  .hub-site .music-heading{min-height:138px;padding:20px}
+  .hub-site .login{margin:28px auto;min-height:330px}
+}
+@media(max-width:520px){
+  .hub-site .brand strong{font-size:18px}
+  .hub-site .brandmark{width:40px;height:40px}
+  .hub-site .hub-header-actions{flex:1;justify-content:flex-end;min-width:0}
+  .hub-site .hub-extension{font-size:11px;padding:8px}
+  .hub-site .session{flex-wrap:wrap;justify-content:flex-end}
+  .hub-site .login{min-height:470px;padding:25px;justify-content:flex-end}
+  .hub-site .login::before{background:linear-gradient(0deg,#171215 0%,#171215 35%,#171215e3 48%,#17121525 80%),url("channel-avatar.png") center top / 100% auto no-repeat}
+  .hub-site .login h1{max-width:100%;font-size:36px}
+  .hub-site .login p,.hub-site .login .actions{width:100%;max-width:100%}
+  .hub-site .login .actions button{width:100%}
+  .hub-site .music-heading{min-height:145px;align-items:flex-start;justify-content:flex-end;flex-direction:column;gap:12px;padding:17px}
+  .hub-site .music-heading::before{background:linear-gradient(90deg,#1b1519 10%,#1b1519db 45%,#1b15192e 100%),url("channel-avatar.png") right 28% / auto 170% no-repeat}
+  .hub-site .music-heading h1{font-size:36px}
+  .hub-site .music-heading p{font-size:12px}
+  .hub-site .youtube-brand{padding:5px 8px;font-size:11px}
+  .hub-site .panelhead h2,.hub-site .music-card h2{font-size:14px}
+  .hub-site .music-card{padding:14px}
+  .hub-site .music-now .music-cover{width:96px}
+  .hub-site .preview-panel{padding:13px}
+  .hub-site .music-status{font-size:11px;gap:5px;flex-wrap:wrap}
+}
